@@ -505,7 +505,7 @@ h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4p
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-12</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-13</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
 
@@ -2668,7 +2668,6 @@ if(window.ResizeObserver) new ResizeObserver(()=>{ const pop=$("pop"); document.
   let timers=[]; const later=(fn,ms)=>timers.push(setTimeout(fn,ms)), STEP=7000, SHOW=5600;
   const cta=$("introCta");
   function close(){
-    try{ sessionStorage.setItem("vsIntro","1"); }catch(e){}
     timers.forEach(clearTimeout); timers=[]; introMusic(); wrap.inert=false; cta.classList.remove("on"); intro.classList.add("bye");
     setTimeout(()=>{ intro.hidden=true; intro.classList.remove("bye"); stage.textContent=""; },820);
     $("sb_anatomy").focus({preventScroll:true});
@@ -2690,7 +2689,7 @@ if(window.ResizeObserver) new ResizeObserver(()=>{ const pop=$("pop"); document.
   intro.addEventListener("keydown",e=>{ if(e.key==="Escape"||(e.key==="Enter"&&e.target===intro&&cta.classList.contains("on"))) close(); });
   $("replayBtn").addEventListener("click",()=>{ $("help").close(); if($("pop").open) $("pop").close(); open(); });
   /* The story plays once per visit. If the page reloads, it goes straight to the start page. */
-  let seen=false; try{ seen=sessionStorage.getItem("vsIntro")==="1"; }catch(e){}
+  let seen=false;   /* the opening plays on every load, reloads included. Skip intro is always there. */
   if(seen) introMusic(); else open();
 })();
 

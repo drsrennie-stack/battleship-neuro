@@ -222,3 +222,7 @@ Not tested
 
 - Opening inside an embed: while the opening story and title play, the page behind them is hidden and cut to the same height, so the start screen no longer shows underneath on a phone. The frame grows to full height when the opening ends. Tested in a phone-sized host page that resizes the frame from the height message.
 - Topic menu: after a subject is checked the list shows "Loading the topics." and then fills in one go. The built-in starter sets are listed only if a subject's course cards cannot be loaded. Topics checked before a second subject is added stay checked. Tested with a slowed download.
+
+## December 6, 2026: opening plays on every load (Build 1206-13)
+
+- The opening story now plays each time the page loads, reloads included. Before, it played once per browser tab. Skip intro is always available, reduced motion still turns the opening off, and an invite link still goes straight to the Join box. Tested: first load, two reloads, and an invite link.
