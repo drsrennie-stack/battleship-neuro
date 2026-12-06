@@ -188,3 +188,32 @@ Known limits
 - Opening inside an embed: when the game sits inside another page (Kajabi), the opening story, title and Press start button now stay in the top part of the frame (at most 760 px tall, or one and a half times the width on phones), so they are on screen on a phone.
 - Tested in Chromium: player and enemy scenes at desktop and phone size, the night board in 3D and flat, the opening inside a tall frame at phone width. No script errors.
 - Not tested: a real phone, Safari, a screen reader, the live Kajabi page.
+
+## December 6, 2026: setup row, two-player matches (Builds 1206-10 and 1206-11)
+
+Setup row
+- Subject, Topic, Level and How to play are the same height (50 px) and start on the same line, with an even gap. Measured at 1440, 1000, 820 and 390 px wide. No sideways scrolling.
+
+Two-player matches ("Play a classmate")
+- One player starts a match and gets a 4 letter code. The other types the code, or opens an invite link that fills it in. The host's subject, topics and level are used on both devices.
+- Each player places their own ships (pick a ship, pick a square, Rotate, Shuffle), then presses Ready.
+- Each player answers their own questions. A right answer earns a shot at the other fleet and a hit earns another shot. A wrong answer earns no shot. The first to sink all four ships wins. If a player leaves, the other wins.
+- A table can play as one team on one device by typing a table name as the tag.
+- Privacy: messages go through Supabase Realtime broadcast in the Sandbox-Developer project. Only a tag, the match code and the shots are sent, and nothing is stored on the server. The tag is optional and the form says not to use a real name. The tag is remembered on the device only.
+- Capacity: the Supabase organization is on the Pro plan, which allows 500 devices connected at once (Supabase Realtime limits page, checked December 6, 2026). A class of 30 uses 30.
+
+Accessibility of the match box
+- It is a modal dialog with a heading. Every input has a visible label. Messages (errors, "the other player is ready") are announced through a status region.
+- Ship placement works with the keyboard: the ship buttons, the 49 squares, Rotate, Shuffle and Ready are all buttons. Each square is named with its position and what is on it ("C4, destroyer"). The chosen ship is shown by aria-pressed as well as color.
+- Buttons are at least 44 px high. Grid squares are about 40 px on a phone (above the 24 px minimum in 2.5.8).
+- Contrast: gold text on soft black 9.9:1, white 18:1, ship squares against empty squares 5.9:1.
+- Known limit: the 49 squares are 49 tab stops. Arrow key movement would be better and is not built yet.
+
+Tested in Chromium
+- A full match between two browser tabs using a built-in test switch that links the tabs directly: host without a setup is told what to do, the invite link fills in the code, a third player is refused, ships can be moved, turned and shuffled and the layout stays valid, a wrong answer gives no shot, hits, misses and sinkings show on both devices, the winner sees Victory and the other sees Defeat. Run at desktop and phone size, no script errors.
+- Solo play still works: player scenes, enemy scenes, and play with the scene file missing.
+
+Not tested
+- The live Supabase connection. The test machine cannot reach supabase.co, so the real server path has only been checked against Supabase's documentation. It needs one real match between two devices.
+- The Send an invite button's share sheet and text message link (they need a real phone).
+- A real phone, Safari, a screen reader, the Kajabi embed.

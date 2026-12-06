@@ -66,6 +66,29 @@ h1 span{color:#8A3324}
 .helpicon.off{color:var(--soft);border-color:var(--soft);text-decoration:line-through;text-decoration-thickness:2px}
 .popbar .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #help{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;width:min(520px,calc(100vw - 32px));padding:26px 28px 28px}
+#mp{width:min(540px,calc(100vw - 24px));padding:24px 24px 22px}
+#mp h2{font-size:1.5rem;font-weight:800;margin:0 0 10px}
+#mp p{margin:0 0 12px}
+#mp .mpnote{color:var(--soft)}
+#mp .mphint{font-size:.85rem;color:var(--soft);margin:6px 0 14px}
+#mp .mpor{margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-weight:700}
+#mp input{box-sizing:border-box;width:100%;height:50px;padding:0 14px;font:700 1.05rem var(--body);color:var(--white);background:rgba(255,255,255,.06);border:1px solid #8A8F98;border-radius:8px}
+#mp input:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+#mp #mpCode{flex:1 1 120px;width:auto;letter-spacing:.3em;text-transform:uppercase}
+#mp .mprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 6px}
+#mp .mprow.end{justify-content:flex-end;margin-top:14px}
+#mp .btn{border-radius:8px}
+#mp .btn.dark{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1px #8A8F98;padding:15px 22px}
+#mp .mpcode{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,12vw,4rem);letter-spacing:.3em;color:var(--gold);margin:0 0 10px}
+#mp .mpmsg{min-height:1.5em;margin:12px 0 0;color:var(--gold);font-weight:700}
+#mp .mpships{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#mp .mpships button{font:700 .9rem var(--body);color:var(--white);background:rgba(255,255,255,.06);border:1px solid #8A8F98;border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer}
+#mp .mpships button[aria-pressed=true]{border-color:var(--gold);background:rgba(224,184,97,.18)}
+#mp .mpgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:350px;margin:0 0 14px}
+#mp .mpcell{aspect-ratio:1;min-width:0;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:#0B1118;cursor:pointer}
+#mp .mpcell.ship{background:#8792A3;border-color:#C9D1DC}
+#mp .mpcell.sel{background:var(--gold);border-color:#fff}
+#mp .mpcell:focus-visible,#mp .mpships button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 #help h2{display:block;font-size:1.5rem;font-weight:800;margin:0 0 10px}
 #help .steps{display:block;list-style:none;border:0;padding:0;margin:0 0 24px}
 #help .steps li{display:block;border:0;padding:9px 0;font-size:1.15rem;color:var(--white)}
@@ -472,7 +495,7 @@ h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4p
         <div class="startrow">
           <button class="btn ghost" type="button" id="resumeBtn" hidden>Resume game</button>
           <button class="btn" type="submit">Start game</button>
-          <span class="soon">Multiplayer coming soon</span>
+          <button class="btn ghost" type="button" id="mpBtn">Play a classmate</button>
         </div>
         <p class="rankline" id="rankLine" aria-live="polite"></p>
       </form>
@@ -480,10 +503,38 @@ h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4p
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-10</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-11</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
 
+<dialog id="mp" aria-labelledby="mpT">
+  <h2 id="mpT">Play a classmate</h2>
+  <div id="mpLobby">
+    <p class="mpnote">Two players, or two tables, each on their own device. A right answer earns a shot at the other fleet.</p>
+    <label class="flabel" for="mpTag">Your tag or table name (optional)</label>
+    <input id="mpTag" type="text" maxlength="16" autocomplete="off" aria-describedby="mpTagHint">
+    <p class="mphint" id="mpTagHint">Up to 16 letters or numbers. Do not use your real name.</p>
+    <div class="mprow"><button class="btn" type="button" id="mpHost">Start a match</button></div>
+    <p class="mpor">Or join a match</p>
+    <label class="flabel" for="mpCode">Match code</label>
+    <div class="mprow"><input id="mpCode" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn dark" type="button" id="mpJoin">Join</button></div>
+  </div>
+  <div id="mpWait" hidden>
+    <p class="eyebrow">Match code</p>
+    <p class="mpcode" id="mpCodeBig"></p>
+    <p id="mpWaitText">Give this code to the other player, or send them the invite. The match starts when they join.</p>
+    <div class="mprow"><button class="btn" type="button" id="mpInvite">Send an invite</button><button class="btn dark" type="button" id="mpCopy">Copy the link</button></div>
+  </div>
+  <div id="mpPlace" hidden>
+    <p class="eyebrow" id="mpVs"></p>
+    <p class="mpnote">Place your ships. Pick a ship, then pick the square for its front end.</p>
+    <div class="mpships" id="mpShips" role="group" aria-label="Ship to move"></div>
+    <div class="mpgrid" id="mpGrid" role="group" aria-label="Your waters, 7 by 7"></div>
+    <div class="mprow"><button class="btn dark" type="button" id="mpRotate">Rotate</button><button class="btn dark" type="button" id="mpShuffle">Shuffle</button><button class="btn" type="button" id="mpReady">Ready</button></div>
+  </div>
+  <p class="mpmsg" id="mpMsg" role="status" aria-live="polite"></p>
+  <div class="mprow end"><button class="btn ghost" type="button" id="mpClose">Close</button></div>
+</dialog>
 <dialog id="help" aria-labelledby="helpT">
   <h2 id="helpT">How to play</h2>
       <ul class="steps" id="steps">
@@ -2173,9 +2224,10 @@ function answer(qi,order,pos){
     const tag=right?(picked?"Correct answer, your choice":"Correct answer"):(picked?"Your choice":"Not correct");
     list.appendChild(el("li",{class:"res"+(right?" right":"")+(picked?" picked":"")},[el("b",{text:q.a[ai][0]}),el("span",{class:"tag",text:tag})].concat(q.a[ai][1]?[el("p",{text:q.a[ai][1]})]:[])));
   });
+  if(S.mp&&!ok) head.textContent="Not quite. No shot this time."+lostText;
   const go=el("button",{class:"btn dark",type:"button",text:stock?(last?"Start the battle":"Next question"):ok?"Go to the grid":"Continue"});
   go.addEventListener("click",()=>{ if(stock){ if(S.phase!=="feedback") return; return last?beginBattle():nextQuestion(); }
-    if(!ok) return enemyTurn(); showBoard("enemy"); try{ if(S.phase==="fire") eCell(S.focus).focus({preventScroll:true}); }catch(e){} });
+    if(!ok) return S.mp?nextQuestion():enemyTurn(); showBoard("enemy"); try{ if(S.phase==="fire") eCell(S.focus).focus({preventScroll:true}); }catch(e){} });
   const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Why each answer is right or wrong"}),head].concat(stock?[stockLine()]:[],[go,el("p",{text:q.q}),list]));
   $("panel").textContent=""; $("panel").appendChild(card);
   head.focus({preventScroll:true}); reveal(card);
@@ -2291,6 +2343,13 @@ function moveFocus(i,focus){
 async function fireAt(i){
   if(S.phase==="fire"&&S.enemy.shots[i]){ const m="You already fired on "+name(i)+". Pick another square."; $("stageHint").textContent=m; $("enemyHint").textContent=m; say(m); return; }
   if(S.phase!=="fire") return;
+  if(S.mp){ /* in a match the other player's device says what the shot hit */
+    S.phase="anim"; setTargeting(false,"Firing");
+    const res=await mpFire(i); if(S.phase!=="anim") return;
+    if(!res){ S.phase="fire"; setTargeting(true,"Your shot: pick any square"); status("No answer","The other player's device did not answer. Check the connection, then pick the square again."); say("No answer from the other player. Pick the square again."); return; }
+    S.enemy.map[i]=res.hit?res.si:-1; if(res.sunk){ const sh=S.enemy.ships[res.si]; sh.cells=res.cells; sh.horiz=!!res.horiz; }
+    S.phase="fire";
+  }
   if(S.mode==="stock") return fireStock(i);
   S.phase="anim"; setTargeting(false,"Firing");
   const cell=eCell(i);
@@ -2373,10 +2432,123 @@ function show(id){
   G3.run(id==="play");
   if(id==="play"&&window.VSCine&&VSCine.ok&&cineOn&&!RM.matches) setTimeout(()=>{ try{ VSCine.preload(); }catch(e){} setCine(cineOn); },600);
 }
+/* ---------- two-player matches ----------
+   Two devices join the same match code. Messages go through Supabase Realtime (broadcast only, nothing is stored).
+   Each player answers their own questions. A right answer earns a shot, and the other device reports what it hit.
+   Only a tag and the shots are sent. No names or accounts. */
+const MPX={on:false,id:Math.random().toString(36).slice(2,10),code:"",host:false,peer:"",peerTag:"",tag:"",layout:null,sel:0,ready:false,peerReady:false,started:false,conn:null,seq:0,wait:{},cfg:null,timers:[]};
+const MP_LOCAL=/[?&]mptest\b/.test(location.search);   /* test switch: two tabs on one computer talk directly, without the server */
+const mpMsg=t=>{ $("mpMsg").textContent=t||""; };
+const mpStep=id=>{ ["mpLobby","mpWait","mpPlace"].forEach(k=>$(k).hidden=k!==id); };
+const mpLater=(f,ms)=>{ const t=window.setTimeout(f,ms); MPX.timers.push(t); return t; };
+function mpScript(src){ return new Promise((res,rej)=>{ if(window.supabase&&window.supabase.createClient) return res(); const t=document.createElement("script"); t.src=src; t.onload=()=>res(); t.onerror=()=>rej(new Error("load")); document.head.appendChild(t); }); }
+async function mpConnect(code){
+  const onMsg=m=>{ try{ mpRecv(m); }catch(e){} };
+  if(MP_LOCAL){ const bc=new BroadcastChannel("vs-"+code); bc.onmessage=e=>onMsg(e.data); return {send:o=>bc.postMessage(o),close:()=>{ try{ bc.close(); }catch(e){} }}; }
+  await mpScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
+  const client=MPX.client||(MPX.client=window.supabase.createClient(LB.url.replace(/\/rest\/v1$/,""),LB.key,{auth:{persistSession:false,autoRefreshToken:false}}));
+  const ch=client.channel("vs-"+code,{config:{broadcast:{self:false},presence:{key:MPX.id}}});
+  ch.on("broadcast",{event:"m"},p=>onMsg(p&&p.payload));
+  ch.on("presence",{event:"leave"},p=>{ if(p&&p.key&&p.key===MPX.peer) onMsg({t:"bye",from:p.key}); });
+  await new Promise((res,rej)=>{ const t=window.setTimeout(()=>rej(new Error("timeout")),12000); ch.subscribe(st=>{ if(st==="SUBSCRIBED"){ clearTimeout(t); res(); } else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"){ clearTimeout(t); rej(new Error(st)); } }); });
+  try{ await ch.track({tag:MPX.tag}); }catch(e){}
+  return {send:o=>{ try{ ch.send({type:"broadcast",event:"m",payload:o}); }catch(e){} },close:()=>{ try{ client.removeChannel(ch); }catch(e){} }};
+}
+const mpSend=o=>{ if(MPX.conn) MPX.conn.send(Object.assign({from:MPX.id},o)); };
+function mpEnd(){ if(!MPX.on&&!MPX.conn) return; MPX.timers.forEach(t=>clearTimeout(t)); MPX.timers=[]; try{ mpSend({t:"bye"}); }catch(e){} const c=MPX.conn; MPX.conn=null; if(c) window.setTimeout(()=>c.close(),300);
+  Object.assign(MPX,{on:false,code:"",host:false,peer:"",peerTag:"",layout:null,ready:false,peerReady:false,started:false,wait:{},cfg:null}); }
+const mpTagNow=()=>{ const v=$("mpTag").value.trim().replace(/[^A-Za-z0-9 _-]/g,"").slice(0,16); try{ localStorage.setItem("vsTag",v); }catch(e){} return v; };
+const mpLink=()=>location.origin+location.pathname+"?join="+MPX.code;
+async function mpHost(){
+  const sb=pickedSubjects(), tp=pickedTopics(), lv=$("levelSel").value;
+  if(!sb.length||!tp.length||!lv){ mpMsg("First close this box and choose a subject, topic and level. The other player gets the same questions."); return; }
+  POOL=tp.flatMap(k=>TOPICS.find(x=>x.key===k).sets[lv]); if(!POOL.length){ mpMsg("That choice has no questions. Pick another topic or level."); return; }
+  mpEnd(); MPX.tag=mpTagNow()||"Player 1"; MPX.host=true; MPX.on=true; MPX.cfg={subjects:sb,topics:tp,level:lv};
+  MPX.code=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[rnd(24)]).join("");
+  mpMsg("Setting up the match."); $("mpHost").disabled=true;
+  try{ MPX.conn=await mpConnect(MPX.code); }catch(e){ $("mpHost").disabled=false; mpEnd(); mpMsg("The match server could not be reached. Check the connection and try again."); return; }
+  $("mpHost").disabled=false; $("mpCodeBig").textContent=MPX.code; mpStep("mpWait"); mpMsg(""); $("mpInvite").focus();
+}
+async function mpJoin(code){
+  code=(code||$("mpCode").value).toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);
+  if(code.length!==4){ mpMsg("Type the 4 letter match code."); $("mpCode").focus(); return; }
+  mpEnd(); MPX.tag=mpTagNow()||"Player 2"; MPX.host=false; MPX.on=true; MPX.code=code; mpMsg("Joining match "+code+"."); $("mpJoin").disabled=true;
+  try{ MPX.conn=await mpConnect(code); }catch(e){ $("mpJoin").disabled=false; mpEnd(); mpMsg("The match server could not be reached. Check the connection and try again."); return; }
+  $("mpJoin").disabled=false;
+  let tries=0; const hello=()=>{ if(!MPX.on||MPX.peer) return; if(tries++>=6){ mpEnd(); mpMsg("No match was found with that code. Check the code with the other player."); return; } mpSend({t:"hello",tag:MPX.tag}); mpLater(hello,1500); }; hello();
+}
+async function mpUseConfig(c){   /* the joining player loads the same subject, topics and level as the host */
+  subjBoxes.forEach(b=>{ const want=c.subjects.indexOf(b.value)>-1; if(b.checked!==want){ b.checked=want; b.dispatchEvent(new Event("change",{bubbles:true})); } });
+  for(let k=0;k<80;k++){ if(c.topics.every(t=>TOPICS.find(x=>x.key===t))) break; await new Promise(r=>window.setTimeout(r,250)); }
+  const sets=c.topics.map(t=>TOPICS.find(x=>x.key===t)).filter(Boolean); if(sets.length!==c.topics.length) return false;
+  POOL=sets.flatMap(t=>t.sets[c.level]||[]); return POOL.length>0;
+}
+function mpToPlace(){ MPX.layout=makeFleet(); MPX.sel=0; MPX.ready=false; $("mpReady").disabled=false; $("mpVs").textContent=MPX.tag+" against "+(MPX.peerTag||"the other player"); mpStep("mpPlace"); mpDraw(); mpMsg("The other player has joined."); try{ $("mpShips").querySelector("button").focus(); }catch(e){} }
+function mpDraw(){
+  const f=MPX.layout, sh=$("mpShips"), g=$("mpGrid"); sh.textContent=""; g.textContent="";
+  f.ships.forEach((x,si)=>{ const b=el("button",{type:"button","aria-pressed":String(si===MPX.sel),text:x.name.charAt(0).toUpperCase()+x.name.slice(1)+" ("+x.len+")"}); b.addEventListener("click",()=>{ MPX.sel=si; mpDraw(); mpMsg(""); $("mpShips").children[si].focus(); }); sh.appendChild(b); });
+  for(let i=0;i<N*N;i++){ const si=f.map[i], b=el("button",{type:"button",class:"mpcell"+(si>-1?" ship":"")+(si===MPX.sel?" sel":""),"aria-label":name(i)+(si>-1?", "+f.ships[si].name:", empty")});
+    b.addEventListener("click",()=>{ if(MPX.ready) return; const m=mpPut(MPX.sel,Math.floor(i/N),i%N,f.ships[MPX.sel].horiz); mpDraw(); mpMsg(m||("Moved the "+f.ships[MPX.sel].name+" to "+name(i)+".")); $("mpGrid").children[i].focus(); }); g.appendChild(b); }
+}
+function mpPut(si,r,c,horiz){ const f=MPX.layout, len=f.ships[si].len; if(horiz?c+len>N:r+len>N) return "The "+f.ships[si].name+" does not fit there.";
+  const cells=[]; for(let k=0;k<len;k++) cells.push(horiz?r*N+c+k:(r+k)*N+c); if(cells.some(i=>f.map[i]!==-1&&f.map[i]!==si)) return "Another ship is in the way.";
+  f.ships[si].cells.forEach(i=>f.map[i]=-1); cells.forEach(i=>f.map[i]=si); f.ships[si].cells=cells; f.ships[si].horiz=horiz; return ""; }
+function mpBegin(){ if(MPX.started) return; MPX.started=true; const d=$("mp"); if(d.open) d.close(); MODE="classic"; start(); say("The match has started. You are playing "+(MPX.peerTag||"the other player")+"."); }
+function mpReadyNow(){ if(MPX.ready) return; MPX.ready=true; $("mpReady").disabled=true; mpSend({t:"ready"}); if(MPX.peerReady) return mpBegin(); mpMsg("Ready. Waiting for the other player to finish placing ships.");
+  const again=()=>{ if(MPX.on&&MPX.ready&&!MPX.started){ mpSend({t:"ready"}); mpLater(again,2000); } }; mpLater(again,2000); }
+/* Fires on the other player's square and waits for their device to answer. Asks again twice before giving up. */
+function mpFire(cell){ return new Promise(res=>{ const n=++MPX.seq; let done=false; const fin=v=>{ if(done) return; done=true; delete MPX.wait[n]; res(v); };
+  MPX.wait[n]=fin; mpSend({t:"fire",n,cell}); mpLater(()=>{ if(!done) mpSend({t:"fire",n,cell}); },2500); mpLater(()=>{ if(!done) mpSend({t:"fire",n,cell}); },5000); mpLater(()=>fin(null),8500); }); }
+/* The other player fired on square i of this fleet. Marks the board and returns what the shot did. */
+function mpIncoming(i){
+  const F=S.me, si=F.map[i], out={cell:i,hit:si>-1,si};
+  if(!F.shots[i]){ const cell=mCell(i);
+    if(si===-1){ F.shots[i]=1; cell.classList.add("miss"); missFx("me",i); say("The other player missed at "+name(i)+"."); }
+    else { F.shots[i]=2; const sh=F.ships[si]; sh.hits++; cell.classList.add("hit"); cell.querySelector(".mark").textContent="\u2715"; hitFx("me",i); let msg="The other player hit your "+sh.name+" at "+name(i)+".";
+      if(sh.hits===sh.len){ sh.sunk=true; sh.cells.forEach(ci=>mCell(ci).classList.add("sunk")); msg="The other player sank your "+sh.name+"."; toast(boardEl("me"),"Your "+sh.name+" was sunk"); sfx.sunk(); if(use3d) G3.sink("me",sh); }
+      say(msg); }
+    hud(); describeFleet(); }
+  if(si>-1&&F.ships[si].sunk){ out.sunk=true; out.cells=F.ships[si].cells; out.horiz=F.ships[si].horiz; }
+  out.lost=afloat(F)===0; if(out.lost) window.setTimeout(()=>{ if(S&&S.mp&&S.phase!=="end") finish(false); },1400);
+  return out;
+}
+function mpRecv(m){
+  if(!m||!MPX.on||m.from===MPX.id) return;
+  if(m.t==="hello"){ if(!MPX.host) return; if(MPX.peer&&MPX.peer!==m.from) return mpSend({t:"full",to:m.from}); const first=!MPX.peer; MPX.peer=m.from; MPX.peerTag=String(m.tag||"Player 2").slice(0,16); mpSend(Object.assign({t:"config",to:m.from,tag:MPX.tag},MPX.cfg)); if(first) mpToPlace(); return; }
+  if(m.to&&m.to!==MPX.id) return;
+  if(m.t==="full"){ if(!MPX.peer){ mpEnd(); mpMsg("That match already has two players."); } return; }
+  if(m.t==="config"){ if(MPX.host||MPX.peer) return; MPX.peer=m.from; MPX.peerTag=String(m.tag||"Player 1").slice(0,16); mpMsg("Loading the questions.");
+    mpUseConfig(m).then(ok=>{ if(!MPX.on) return; if(!ok){ mpEnd(); mpMsg("The questions for this match could not be loaded here."); return; } mpToPlace(); }); return; }
+  if(m.from!==MPX.peer) return;
+  if(m.t==="ready"){ MPX.peerReady=true; if(MPX.ready) mpBegin(); else if(!MPX.started) mpMsg((MPX.peerTag||"The other player")+" is ready. Press Ready when your ships are placed."); return; }
+  if(m.t==="fire"){ if(!MPX.started||!S||!S.mp) return; mpSend(Object.assign({t:"result",n:m.n},mpIncoming(m.cell))); return; }
+  if(m.t==="result"){ const w=MPX.wait[m.n]; if(w) w(m); return; }
+  if(m.t==="bye"){ if(MPX.started&&S&&S.mp&&S.phase!=="end"){ say("The other player left the match."); finish(true); $("endLead").textContent="The other player left the match."; } else if(!MPX.started){ mpEnd(); mpStep("mpLobby"); mpMsg("The other player left. Start or join a new match."); } return; }
+}
+function mpOpen(code){ const d=$("mp"); mpStep("mpLobby"); mpMsg(""); try{ $("mpTag").value=localStorage.getItem("vsTag")||""; }catch(e){} if(code) $("mpCode").value=code;
+  if(!d.open){ if(d.showModal) d.showModal(); else d.setAttribute("open",""); } tellHost(d); (code?$("mpJoin"):$("mpTag")).focus(); }
+$("mpBtn").addEventListener("click",()=>mpOpen());
+$("mpHost").addEventListener("click",()=>mpHost());
+$("mpJoin").addEventListener("click",()=>mpJoin());
+$("mpCode").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); mpJoin(); } });
+$("mpRotate").addEventListener("click",()=>{ if(MPX.ready) return; const x=MPX.layout.ships[MPX.sel], c0=x.cells[0], m=mpPut(MPX.sel,Math.floor(c0/N),c0%N,!x.horiz); mpDraw(); mpMsg(m?"No room to turn the "+x.name+" there. Move it first.":"Turned the "+x.name+"."); $("mpRotate").focus(); });
+$("mpShuffle").addEventListener("click",()=>{ if(MPX.ready) return; MPX.layout=makeFleet(); mpDraw(); mpMsg("New layout."); $("mpShuffle").focus(); });
+$("mpReady").addEventListener("click",mpReadyNow);
+$("mpClose").addEventListener("click",()=>{ if(!MPX.started) mpEnd(); $("mp").close(); });
+$("mp").addEventListener("close",()=>{ if(!MPX.started) mpEnd(); });
+$("mpInvite").addEventListener("click",async()=>{ const text="Play me in Vital Strike. Tap the link to join my match (code "+MPX.code+").", url=mpLink();
+  if(navigator.share){ try{ await navigator.share({title:"Vital Strike",text,url}); mpMsg("Invite sent. Waiting for the other player."); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  location.href="sms:?&body="+encodeURIComponent(text+" "+url); mpMsg("If your messages did not open, use Copy the link."); });
+$("mpCopy").addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(mpLink()); mpMsg("Link copied. Paste it in a text or email."); }catch(e){ mpMsg("Copy this link: "+mpLink()); } });
+/* An invite link opens straight to the join box with the code filled in. */
+{ const jm=/[?&]join=([A-Za-z]{4})\b/.exec(location.search); if(jm) window.setTimeout(()=>{ try{ const sk=$("introSkip"); if(sk&&document.querySelector(".intro")) sk.click(); }catch(e){} window.setTimeout(()=>{ mpOpen(jm[1].toUpperCase()); mpMsg("You were invited to match "+jm[1].toUpperCase()+". Press Join."); },900); },400); }
+
 function start(){
   audio(); stopMusic(); ocean(true); $("resumeBtn").hidden=true;
   S={phase:"question",enemy:makeFleet(),me:makeFleet(),deck:[],retry:[],last:-1,asked:0,correct:0,missed:new Set(),ai:[],focus:24,
      mode:MODE,total:STOCK_Q,ammo:0,blast:0,eAmmo:0,streak:0,useBlast:false,turn:"me",score:0,missRun:0};
+  if(MPX.on&&MPX.layout){ S.mp=true; S.mode="classic"; S.me=MPX.layout; S.me.shots=new Array(N*N).fill(0); S.me.ships.forEach(x=>{ x.hits=0; x.sunk=false; });
+    S.enemy={map:new Array(N*N).fill(-1),ships:FLEET.map(f=>({name:f.name,len:f.len,cells:[],horiz:true,hits:0,sunk:false})),shots:new Array(N*N).fill(0)}; }
   show("play"); buildBoards(); hud(); nextQuestion();
 }
 /* ---------- class leaderboard ----------
@@ -2436,7 +2608,7 @@ function lbReset(){
 }
 /* won is true or false. In stockpile mode, "out" is true when both sides ran out of missiles, and won is null for a draw. */
 function finish(won,out){
-  S.phase="end"; setTargeting(false,"");
+  S.phase="end"; setTargeting(false,""); if(S.mp) setTimeout(mpEnd,2500);
   $("endEyebrow").textContent=out?"Out of missiles":won?"Mission complete":"Mission over";
   $("endH").textContent=out?(won===true?"You won the battle.":won===false?"The enemy won the battle.":"The battle is a draw."):won?"You sank the enemy fleet.":"Your fleet went down.";
   $("endLead").textContent=out?"You sank "+(4-afloat(S.enemy))+" of 4 enemy ships and lost "+(4-afloat(S.me))+" of 4 of your own. Whoever sinks more ships wins.":
@@ -2587,7 +2759,7 @@ $("startForm").addEventListener("submit",e=>{ e.preventDefault(); const sb=picke
   POOL=tp.flatMap(k=>TOPICS.find(x=>x.key===k).sets[lv]);
   if(!POOL.length) return;
   MODE=$("modeSel").value==="stock"?"stock":"classic";
-  start(); });
+  mpEnd(); start(); });
 $("againBtn").addEventListener("click",start);
 $("menuBtn").addEventListener("click",menu);
 $("quitBtn").addEventListener("click",menu);
