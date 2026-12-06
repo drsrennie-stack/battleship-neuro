@@ -138,3 +138,12 @@ Prepared by Claude for Dr. Sharilyn Rennie. Awaiting her review.
 - The radar sweep, the title stamp, the tile fade-in and the score count-up all stop when "reduce motion" is on. The radar is a slow rotation, not a flash.
 - The stat tiles are a definition list, so each number is tied to its label. Buttons in this screen have square corners.
 - Tested in Chromium at desktop and phone size: wins and losses in both modes, the points checked after every answer, no script errors and no sideways scrolling. Not tested: a real phone, Safari, a screen reader, or the page inside Kajabi.
+
+## Update, December 6, 2026 (soft black, game-style start screen, class leaderboard)
+
+- The page background is soft black (#141416) in place of navy. Contrast on it: white text 18:1, soft gray text 13:1, gold labels 9.9:1.
+- The start screen is restyled as a game menu: a large title over the ship photo and a "Mission setup" panel with four numbered choices (Subject, Topic, Level, How to play). Each control now has a visible label as well as its accessible name. The controls, tab order and Start game button are the same as before.
+- Field borders on the dark panel are #8A8F98 (5.6:1 against the background, above the 3:1 needed for controls). A checked subject shows a check mark as well as a gold tint.
+- Class leaderboard on the end screen. It is optional: a student types a class code from the instructor and a made-up tag, then chooses Post my score. Both fields have visible labels, errors are given as text in a status line that is announced, and the board is a real table with a caption and column headers. The student's own row is marked with the words "(you)", not only color.
+- Privacy: only the tag, class code, way of playing, score and question counts are sent, and only when the student chooses to post. No names, emails or accounts. The form tells students not to use their real name. Scores are stored in a Supabase table. Students can add scores and read the board; they cannot change or delete rows.
+- Tested: the menu at desktop and phone size with no sideways scrolling; the leaderboard form against a stand-in server (empty and invalid entries refused with a message, one post per game, board drawn with the player's row marked); the database rules directly (valid scores accepted, bad tags, bad class codes and oversized scores refused, changes and deletes refused). Not tested: a real post from a browser to the live database, a real phone, Safari, a screen reader, or the page inside Kajabi.
