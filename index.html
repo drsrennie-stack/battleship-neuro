@@ -474,7 +474,7 @@ h1 span{display:block;color:#C24A36;text-shadow:0 0 30px rgba(194,74,54,.45),0 4
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-7</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-8</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
 
@@ -512,6 +512,7 @@ h1 span{display:block;color:#C24A36;text-shadow:0 0 30px rgba(194,74,54,.45),0 4
     <div class="tools">
       <button class="helpicon" id="helpBtn2" type="button" aria-label="How to play">?</button>
       <button class="btn ghost" id="soundBtn" type="button" aria-pressed="true">Sound: On</button>
+      <button class="btn ghost" id="cineBtn" type="button" aria-pressed="true">Scenes: On</button>
       <button class="btn ghost" id="quitBtn" type="button">Close game</button>
     </div>
   </div>
@@ -589,6 +590,7 @@ h1 span{display:block;color:#C24A36;text-shadow:0 0 30px rgba(194,74,54,.45),0 4
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="cinematic.js"></script>
 <script>
 /* =====================================================================
    QUESTION BANK
@@ -1580,7 +1582,7 @@ expert: [
 (function(){
 "use strict";
 const N=7, COLS="ABCDEFG";
-const FLEET=[{name:"carrier",len:4},{name:"cruiser",len:3},{name:"submarine",len:3},{name:"destroyer",len:2}];
+const FLEET=[{name:"carrier",len:4},{name:"destroyer",len:3},{name:"submarine",len:3},{name:"patrol boat",len:2}];
 const $=id=>document.getElementById(id);
 const RM=window.matchMedia("(prefers-reduced-motion: reduce)");
 const sleep=ms=>new Promise(r=>setTimeout(r,RM.matches?Math.min(ms,250):ms));
@@ -2226,6 +2228,21 @@ function finishStock(){
   const sunk=4-afloat(S.enemy), lost=4-afloat(S.me), myHits=S.enemy.shots.filter(v=>v===2).length, theirHits=S.me.shots.filter(v=>v===2).length;
   finish(sunk>lost?true:sunk<lost?false:myHits>theirHits?true:myHits<theirHits?false:null,true);
 }
+/* ---------- battle scenes: a short film of each shot, from cinematic.js ---------- */
+const SHIPART={"carrier":"cv","destroyer":"dd","submarine":"ss","patrol boat":"pb"};
+let cineOn=true; try{ cineOn=localStorage.getItem("vsCine")!=="off"; }catch(e){}
+function setCine(on){ cineOn=on; try{ localStorage.setItem("vsCine",on?"on":"off"); }catch(e){} const b=$("cineBtn"); if(b){ b.setAttribute("aria-pressed",String(on)); b.textContent="Scenes: "+(on?"On":"Off"); b.hidden=!(window.VSCine&&VSCine.ok)||RM.matches; } }
+/* Plays the scene for a shot at square i (cells lists every square the shot covers). Falls back to the plain shot if scenes are off or cannot run. */
+async function shotScene(i,cells){
+  const C=window.VSCine; if(!C||!C.ok||!cineOn||RM.matches) return shot("enemy",i);
+  let kind="miss", ship=null; const add={};
+  for(const k of cells){ const si=S.enemy.map[k]; if(si===-1||S.enemy.shots[k]) continue; const sh=S.enemy.ships[si]; add[si]=(add[si]||0)+1; if(kind==="miss"){ kind="hit"; ship=sh; } if(kind!=="sink"&&sh.hits+add[si]===sh.len){ kind="sink"; ship=sh; } }
+  if(use3d) G3.run(false);
+  let played=false;
+  try{ played=await C.play({kind,ship:ship?SHIPART[ship.name]:null,grid:name(i),ac:soundOn?audio():null,host:$("pop"),anchor:use3d?$("stage"):boardEl("enemy"),onOff:()=>{ setCine(false); say("Battle scenes are off. Use the Scenes button to turn them back on."); },scroll:el=>tellHost(el)}); }catch(e){ played=false; }
+  if(use3d&&!$("play").hidden) G3.run(true);
+  if(!played) return shot("enemy",i);
+}
 /* Marks one enemy square as hit or missed and plays the effect. */
 function strike(k){
   const cell=eCell(k), si=S.enemy.map[k]; cell.classList.add("shot");
@@ -2238,9 +2255,9 @@ function strike(k){
 async function fireStock(i){
   S.phase="anim"; setTargeting(false,"Firing");
   const blast=S.blast>0&&(S.useBlast||!S.ammo);
-  await shot("enemy",i);
   const r=Math.floor(i/N), c=i%N;
   const cells=blast?[[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<N&&x>=0&&x<N).map(([y,x])=>y*N+x).filter(k=>!S.enemy.shots[k]):[i];
+  await shotScene(i,cells);
   let hits=0; const sunk=[];
   for(const k of cells){ const res=strike(k); if(res.hit) hits++; if(res.sunk) sunk.push(res.sunk); if(blast) await sleep(160); }
   if(blast) S.blast--; else if(!hits) S.ammo--;
@@ -2270,7 +2287,7 @@ async function fireAt(i){
   if(S.mode==="stock") return fireStock(i);
   S.phase="anim"; setTargeting(false,"Firing");
   const cell=eCell(i);
-  await shot("enemy",i);
+  await shotScene(i,[i]);
   const si=S.enemy.map[i]; cell.classList.add("shot");
   if(si===-1){
     S.enemy.shots[i]=1; cell.classList.add("miss"); cell.setAttribute("aria-label",name(i)+", miss");
@@ -2347,6 +2364,7 @@ function show(id){
   if(!pop.open){ if(pop.showModal) pop.showModal(); else pop.setAttribute("open",""); }
   try{ window.scrollTo(0,0); }catch(e){}
   G3.run(id==="play");
+  if(id==="play"&&window.VSCine&&VSCine.ok&&cineOn&&!RM.matches) setTimeout(()=>{ try{ VSCine.preload(); }catch(e){} setCine(cineOn); },600);
 }
 function start(){
   audio(); stopMusic(); ocean(true); $("resumeBtn").hidden=true;
@@ -2568,6 +2586,7 @@ $("menuBtn").addEventListener("click",menu);
 $("quitBtn").addEventListener("click",menu);
 $("soundBtn").addEventListener("click",()=>{ setSound(!soundOn); if(soundOn) sfx.right(); });
 $("soundBtn2").addEventListener("click",()=>setSound(!soundOn));
+$("cineBtn").addEventListener("click",()=>setCine(!cineOn)); setCine(cineOn);
 $("enemySea").addEventListener("click",e=>{ const b=e.target.closest("button.cell"); if(!b) return; const i=+b.dataset.i; moveFocus(i,false); fireAt(i); });
 $("enemySea").addEventListener("keydown",e=>{
   const step={ArrowRight:1,ArrowLeft:-1,ArrowDown:N,ArrowUp:-N}[e.key];

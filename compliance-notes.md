@@ -147,3 +147,35 @@ Prepared by Claude for Dr. Sharilyn Rennie. Awaiting her review.
 - Class leaderboard on the end screen. It is optional: a student types a class code from the instructor and a made-up tag, then chooses Post my score. Both fields have visible labels, errors are given as text in a status line that is announced, and the board is a real table with a caption and column headers. The student's own row is marked with the words "(you)", not only color.
 - Privacy: only the tag, class code, way of playing, score and question counts are sent, and only when the student chooses to post. No names, emails or accounts. The form tells students not to use their real name. Scores are stored in a Supabase table. Students can add scores and read the board; they cannot change or delete rows.
 - Tested: the menu at desktop and phone size with no sideways scrolling; the leaderboard form against a stand-in server (empty and invalid entries refused with a message, one post per game, board drawn with the player's row marked); the database rules directly (valid scores accepted, bad tags, bad class codes and oversized scores refused, changes and deletes refused). Not tested: a real post from a browser to the live database, a real phone, Safari, a screen reader, or the page inside Kajabi.
+
+## December 6, 2026: battle scenes (Build 1206-8)
+
+Files: anatomy-armada.html, index.html, cinematic.js (new), ships folder (new, eight WebP pictures, about 780 KB in total).
+
+What changed
+- Each shot the student fires now plays a short 3D scene over the game: target lock, launch, the missile's flight, then a miss (about 4 seconds), a hit (about 5 seconds), or the ship sinking (about 11 seconds).
+- The four ships are now carrier, destroyer, submarine and patrol boat, to match the ship artwork. The cruiser was renamed destroyer and the old two-square destroyer was renamed patrol boat. Lengths did not change.
+- A Scenes button sits beside the Sound button. The choice is remembered on the device.
+
+Accessibility
+- Reduced motion (2.3.3): when the device asks for reduced motion, scenes never play and the Scenes button is hidden. The game uses its earlier plain shot effect.
+- Pause, stop, hide (2.2.2): every scene has a Skip button and a Turn scenes off button. Focus moves to Skip when a scene starts and returns to the square the student fired on when it ends.
+- Flashes (2.3.1): one flash at impact per scene. Nothing flashes more than three times in a second.
+- Screen readers (4.1.3): the scene is decorative. Its canvases and on-screen labels are hidden from assistive technology. The result of the shot is announced by the game's live region after the scene, as before.
+- Keyboard (2.1.1): Skip and Turn scenes off are buttons, reachable with Tab and operated with Enter or Space. Target size is 44 px high.
+- Contrast (1.4.3): Skip is white on #8A3324 (8.5:1). Turn scenes off is white on near black (over 15:1).
+- Sound: scene sounds follow the Sound button.
+- Fallback: if cinematic.js or the ships folder is missing, if 3D is not available, or if a picture fails to load, the game plays the earlier plain shot effect.
+
+Tested in Chromium (software rendering)
+- Classic mode at 1280 px: miss, hit and sink scenes; Skip; Turn scenes off; all four ship types as targets.
+- Stockpile mode at 1280 px: miss, hit and sink scenes.
+- Phone size (390 px): miss, hit and sink scenes, scene shown over the board in a 4:3 frame.
+- Scene file missing, reduced motion on, and 3D library blocked: the game still plays and marks every shot.
+
+Not tested
+- A real phone, Safari, frame rate on older devices, the sound mix inside the game, a screen reader, the Kajabi embed.
+
+Known limits
+- Enemy shots do not have a scene yet. They use the earlier effect.
+- Ships are built from two flat pictures each, so a view from directly ahead or astern looks stepped. Scene cameras stay at side and three-quarter angles.
