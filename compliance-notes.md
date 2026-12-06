@@ -121,3 +121,20 @@ Prepared by Claude for Dr. Sharilyn Rennie. Awaiting her review.
 - Contrast: navy on white for the count tags and the unpressed button is 11.5:1, and white on navy for the pressed button is 11.5:1.
 - On a phone the view stops at the missile buttons when it is the player's turn, with the grid right under them.
 - Tested in Chromium: one full game in the original mode before and after the change, and full stockpile games at about 40%, 80%, 100% and 0% correct, one at phone size (390 px, touch) and one on the 3D battlefield. In every stockpile game the missile counts matched the answers given, and there were no script errors or sideways scrolling. Not tested: a real phone, Safari or Firefox, a screen reader, sound, or the page inside Kajabi.
+
+## Update, December 6, 2026 (points and smaller question text)
+
+- Points in both ways of playing: 100 for a right answer, 50 for a hit, 300 for a ship sunk and 500 for sinking the whole fleet. The score shows in a fourth box in the top bar and on the end screen, with the player's best score for that mode. The best score is saved on the player's device only and is read out with the end-of-game announcement.
+- Question text is smaller, with tighter spacing, so a question and its four answers fit on one phone screen. On a phone the answers are about 14.6 px and the question about 16.7 px. Text still reflows and can be zoomed to 200% (1.4.4, 1.4.10).
+- Measured in Chromium at 390 px wide over 60 Advanced questions: the tallest question card went from 890 px to 568 px, and every card now fits within 660 px.
+- Tested in Chromium: full games in both modes at desktop and phone size and on the 3D board. The score matched right answers, hits and ships sunk in every game, with no script errors or sideways scrolling. Not tested: a real phone, Safari, a screen reader, or the page inside Kajabi.
+
+## Update, December 6, 2026 (miss penalties and the end screen)
+
+- A wrong answer now costs 50 points, and a wrong answer that follows another wrong answer costs 100. The score never goes below zero. The points lost are stated in the feedback text and read out.
+- The end screen is rebuilt as a game-style after-action report: a large Victory, Defeat or Draw title, the score counting up, four stat tiles (questions correct, questions answered, enemy ships sunk, your ships lost), the rank line, and the buttons, with the questions to review underneath.
+- The large title word is decorative and hidden from screen readers. The heading under it carries the result ("You sank the enemy fleet."), and the result, score and best score are announced together. Win, loss and draw are told apart by the word, not only by its color.
+- Contrast on the dark background: gold title and labels 10.5:1, red Defeat title #E2705E 6.3:1 (large text), white numbers 19:1, soft gray text 13:1.
+- The radar sweep, the title stamp, the tile fade-in and the score count-up all stop when "reduce motion" is on. The radar is a slow rotation, not a flash.
+- The stat tiles are a definition list, so each number is tied to its label. Buttons in this screen have square corners.
+- Tested in Chromium at desktop and phone size: wins and losses in both modes, the points checked after every answer, no script errors and no sideways scrolling. Not tested: a real phone, Safari, a screen reader, or the page inside Kajabi.

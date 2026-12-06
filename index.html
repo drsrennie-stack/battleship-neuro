@@ -159,13 +159,13 @@ dialog::backdrop{background:rgba(2,4,10,.82)}
 .popbar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
 .poptitle{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
 .poptitle span{color:#8A3324}
-.popbar .hud{margin:0;flex:1 1 320px;max-width:520px}
+.popbar .hud{margin:0;flex:1 1 400px;max-width:640px}
 .popbar .hud div{padding:6px 14px}
 .popbar .hud dd{font-size:1.05rem}
 #play{padding:18px 20px 22px}
-#end{padding:26px 24px 30px}
+
 /* play screen */
-.hud{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;margin-bottom:20px;overflow:hidden}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;margin-bottom:20px;overflow:hidden}
 .hud div{padding:12px 18px;border-right:1px solid var(--line)}
 .hud div:last-child{border-right:0}
 .hud dt{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
@@ -238,11 +238,11 @@ button.cell:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-in
 .card{background:var(--white);color:var(--navy);border-radius:16px;padding:24px;box-shadow:0 14px 34px rgba(0,0,0,.45);animation:rise 320ms ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .card .eyebrow{color:var(--maroon);margin-bottom:10px}
-.card h3{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.25;margin:0 0 16px;color:var(--ink)}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.25;margin:0 0 12px;color:var(--ink)}
 .card p{margin:0 0 14px}
 #qText:focus,#fbHead:focus,#endH:focus{outline:none}
-.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.opt{width:100%;text-align:left;font:inherit;font-weight:500;color:var(--ink);background:var(--white);border:1px solid #75818E;border-radius:12px;padding:13px 16px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:transform 200ms ease,box-shadow 200ms ease}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opt{width:100%;text-align:left;font:inherit;font-weight:500;color:var(--ink);background:var(--white);border:1px solid #75818E;border-radius:12px;padding:9px 14px;font-size:.95rem;line-height:1.35;cursor:pointer;display:flex;gap:10px;align-items:flex-start;transition:transform 200ms ease,box-shadow 200ms ease}
 .opt:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.14);border-color:var(--navy)}
 .opt .key{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid var(--navy);display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--navy)}
 .res{border:1px solid #C9D1D8;border-radius:12px;padding:12px 16px}
@@ -296,6 +296,56 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .btn:hover,.opt:hover,.set:hover label{transform:none}
+}
+/* score */
+/* end screen: an after-action report, styled like a game screen */
+.debrief{position:relative;padding:0;overflow:hidden;border-radius:0 0 17px 17px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(224,184,97,.10),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),var(--ink)}
+.deb-radar{position:absolute;left:50%;top:-160px;width:760px;height:760px;margin-left:-380px;border-radius:50%;pointer-events:none;opacity:.5;
+  background:conic-gradient(from 0deg,rgba(224,184,97,.22),transparent 22%),radial-gradient(circle,transparent 0 24%,rgba(255,255,255,.05) 24% 24.4%,transparent 24.4% 49%,rgba(255,255,255,.05) 49% 49.4%,transparent 49.4% 74%,rgba(255,255,255,.05) 74% 74.4%,transparent 74.4%);
+  animation:sweep 7s linear infinite}
+.deb-in{position:relative;text-align:center;padding:34px 24px 26px;max-width:860px;margin:0 auto}
+.debrief .eyebrow{letter-spacing:.34em;margin:0 0 6px}
+.verdict{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(3rem,13vw,7.5rem);line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
+  text-shadow:0 0 28px rgba(224,184,97,.55),0 4px 0 rgba(0,0,0,.6);animation:stamp 620ms cubic-bezier(.2,.9,.25,1.15) both}
+.debrief.lost .verdict{color:#E2705E;text-shadow:0 0 28px rgba(210,96,78,.55),0 4px 0 rgba(0,0,0,.6)}
+.debrief.draw .verdict{color:var(--white);text-shadow:0 0 28px rgba(255,255,255,.4),0 4px 0 rgba(0,0,0,.6)}
+.debrief h2{display:block;margin:14px 0 6px;font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:700}
+.debrief .lead{margin:0 auto 4px;font-size:1rem;max-width:40rem}
+.scoreline{margin:22px 0 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.scoreline span{font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.scoreline b{font-family:var(--display);font-weight:800;font-size:clamp(3rem,11vw,5.2rem);line-height:1;color:var(--white);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(224,184,97,.45)}
+.scoreline small{font-size:.95rem;color:var(--soft);margin-top:6px}
+.debrief .endgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:0;border-radius:0;overflow:visible;margin:24px 0 18px}
+.debrief .endgrid div{padding:14px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.05);animation:rise 420ms ease both}
+.debrief .endgrid div:nth-child(2){animation-delay:90ms}.debrief .endgrid div:nth-child(3){animation-delay:180ms}.debrief .endgrid div:nth-child(4){animation-delay:270ms}
+.debrief .endgrid dd{margin:0;font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1.1;color:var(--white);font-variant-numeric:tabular-nums}
+.debrief .endgrid dt{margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.debrief .rankline{text-align:center;margin:0 0 20px}
+.deb-actions{justify-content:center;gap:14px}
+.debrief .btn{border-radius:8px}
+.debrief .btn.ghost{padding:14px 24px;font-size:13px}
+.deb-points{margin:18px auto 0;font-size:.85rem;color:var(--soft);max-width:38rem}
+.deb-review{position:relative;padding:6px 24px 28px;max-width:860px;margin:0 auto}
+.deb-review h3{font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:14px 0 12px;text-align:center}
+.deb-review .review{margin:0}
+@keyframes stamp{from{opacity:0;transform:scale(1.7)}to{opacity:1;transform:none}}
+@media (max-width:560px){ .debrief .endgrid{grid-template-columns:repeat(2,1fr)} .deb-in{padding:26px 14px 20px} .deb-review{padding:6px 14px 22px} .deb-actions .btn{flex:1 1 100%} }
+@media (prefers-reduced-motion:reduce){ .deb-radar,.verdict,.debrief .endgrid div{animation:none} }
+@media (max-width:560px){
+  .popbar .hud div{padding:4px 8px}
+  .popbar .hud dt{font-size:9px;letter-spacing:.08em}
+  .popbar .hud dd{font-size:.9rem}
+  #panel .card{padding:14px}
+  #panel .card .eyebrow{margin-bottom:6px;font-size:11px}
+  #panel .card h3{font-size:.98rem;line-height:1.25;margin:0 0 9px}
+  #panel .opts{gap:6px}
+  #panel .opt{font-size:.86rem;line-height:1.3;padding:7px 10px;gap:8px;border-radius:10px}
+  #panel .opt .key{width:1.4rem;height:1.4rem;font-size:.75rem}
+  #panel .stockline{gap:5px;margin:0 0 8px}
+  #panel .stockline li{font-size:10px;padding:2px 6px;letter-spacing:.04em}
 }
 /* stockpile mode */
 .stockline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
@@ -361,7 +411,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-1</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-4</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
 
@@ -394,6 +444,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
         <div><dt>Enemy ships</dt><dd id="hudEnemy">4 of 4</dd></div>
         <div><dt>Your ships</dt><dd id="hudMe">4 of 4</dd></div>
         <div><dt>Correct</dt><dd id="hudQ">0 of 0</dd></div>
+        <div><dt>Score</dt><dd id="hudScore">0</dd></div>
       </dl>
     <div class="tools">
       <button class="helpicon" id="helpBtn2" type="button" aria-label="How to play">?</button>
@@ -428,21 +479,30 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
     </section>
 
     <!-- END -->
-    <section id="end" aria-labelledby="endH" hidden>
-      <p class="eyebrow" id="endEyebrow">Mission complete</p>
-      <h2 id="endH" tabindex="-1" style="font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;display:block"></h2>
-      <p class="lead" id="endLead" style="margin-top:10px"></p>
-      <div class="endgrid">
-        <div><b id="endCorrect">0</b><span>questions correct</span></div>
-        <div><b id="endAsked">0</b><span>questions answered</span></div>
-        <div><b id="endSunk">0</b><span>enemy ships sunk</span></div>
+    <section id="end" class="debrief" aria-labelledby="endH" hidden>
+      <div class="deb-radar" aria-hidden="true"></div>
+      <div class="deb-in">
+        <p class="eyebrow" id="endEyebrow">Mission complete</p>
+        <p class="verdict" id="endVerdict" aria-hidden="true"></p>
+        <h2 id="endH" tabindex="-1"></h2>
+        <p class="lead" id="endLead"></p>
+        <p class="scoreline" id="endScore"><span>Score</span><b id="endScoreNum">0</b><small id="endBest"></small></p>
+        <dl class="endgrid">
+          <div><dd id="endCorrect">0</dd><dt>Questions correct</dt></div>
+          <div><dd id="endAsked">0</dd><dt>Questions answered</dt></div>
+          <div><dd id="endSunk">0</dd><dt>Enemy ships sunk</dt></div>
+          <div><dd id="endLost">0</dd><dt>Your ships lost</dt></div>
+        </dl>
+        <p class="rankline" id="endRank"></p>
+        <div class="row deb-actions">
+          <button class="btn" id="againBtn" type="button">Play again</button>
+          <button class="btn ghost" id="menuBtn" type="button">Change question set</button>
+        </div>
+        <p class="deb-points" id="endPoints"></p>
       </div>
-      <p class="rankline" id="endRank" style="text-align:left;margin:0 0 22px"></p>
-      <h3 id="reviewH" style="font-family:var(--display);font-size:1.3rem;margin:0 0 12px">Questions to review</h3>
-      <ul class="review" id="review"></ul>
-      <div class="row">
-        <button class="btn" id="againBtn" type="button">Play again</button>
-        <button class="btn ghost" id="menuBtn" type="button" style="padding:14px 26px;font-size:13px;align-self:flex-start">Change question set</button>
+      <div class="deb-review">
+        <h3 id="reviewH">Questions to review</h3>
+        <ul class="review" id="review"></ul>
       </div>
     </section>
   <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -1455,6 +1515,15 @@ let S=null, POOL=[];
 /* Two ways to play. "classic": each right answer fires a shot straight away. "stock": answer STOCK_Q questions first to
    stockpile missiles, then fight the battle. STREAK right answers in a row earn a blast missile. */
 let MODE="classic"; const STOCK_Q=20, STREAK=3;
+/* Points. The best score for each way of playing is kept on this device only. */
+const PTS={right:100,hit:50,ship:300,fleet:500,wrong:50};
+function addScore(n){ if(S){ S.score=Math.max(0,S.score+n); const d=$("hudScore"); if(d) d.textContent=S.score.toLocaleString(); } }
+function bestScore(mode,score){
+  let all={}; try{ all=JSON.parse(localStorage.getItem("vsBest")||"{}")||{}; }catch(e){}
+  const old=typeof all[mode]==="number"?all[mode]:null;
+  if(old===null||score>old){ all[mode]=score; try{ localStorage.setItem("vsBest",JSON.stringify(all)); }catch(e){} }
+  return old;
+}
 const QS=()=>POOL;
 /* ---------- subjects, card banks and topics ----------
    Course cards load from the two course card banks the first time a subject is checked. Cards tagged DOK 1
@@ -1648,6 +1717,7 @@ function hud(){
   $("hudEnemy").textContent=afloat(S.enemy)+" of 4";
   $("hudMe").textContent=afloat(S.me)+" of 4";
   $("hudQ").textContent=S.correct+" of "+S.asked;
+  $("hudScore").textContent=S.score.toLocaleString();
 }
 function setTargeting(on,hint){
   $("enemySea").classList.toggle("targeting",on);
@@ -2000,12 +2070,14 @@ function answer(qi,order,pos){
   S.phase="feedback"; S.asked++;
   const q=QS()[qi], ok=order[pos]===0;
   const stock=S.mode==="stock"; let promo="", gotBlast=false;
-  if(ok){ S.correct++; promo=addCorrect(); sfx.right(); if(stock){ S.ammo++; S.streak++; if(S.streak>=STREAK){ S.streak=0; S.blast++; gotBlast=true; } } }
-  else { sfx.wrong(); S.missed.add(qi); if(stock){ S.eAmmo++; S.streak=0; } else S.retry.push({qi,at:S.asked+3}); }
+  let lost=0;
+  if(ok){ S.correct++; S.missRun=0; addScore(PTS.right); promo=addCorrect(); sfx.right(); if(stock){ S.ammo++; S.streak++; if(S.streak>=STREAK){ S.streak=0; S.blast++; gotBlast=true; } } }
+  else { sfx.wrong(); S.missed.add(qi); S.missRun++; lost=PTS.wrong*(S.missRun>1?2:1); addScore(-lost); if(stock){ S.eAmmo++; S.streak=0; } else S.retry.push({qi,at:S.asked+3}); }
+  const lostText=lost?(S.missRun>1?" A second miss in a row counts twice: "+lost+" points off.":" "+lost+" points off."):"";
   hud();
   const last=stock&&S.asked>=S.total;
-  const headText=stock?(ok?"Correct. One missile added."+(gotBlast?" "+STREAK+" in a row earns a blast missile.":"")+(promo?" You are promoted to "+promo+".":""):"Not quite. The enemy gets a missile.")
-    :(ok?(promo?"Correct. You are promoted to "+promo+". Fire on any square.":"Correct. Fire on any square."):"Not quite. The enemy gets a shot.");
+  const headText=stock?(ok?"Correct. One missile added."+(gotBlast?" "+STREAK+" in a row earns a blast missile.":"")+(promo?" You are promoted to "+promo+".":""):"Not quite. The enemy gets a missile."+lostText)
+    :(ok?(promo?"Correct. You are promoted to "+promo+". Fire on any square.":"Correct. Fire on any square."):"Not quite. The enemy gets a shot."+lostText);
   const head=el("p",{class:"big",id:"fbHead",tabindex:"-1",text:headText});
   const list=el("ul",{class:"opts"});
   order.forEach((ai,p)=>{
@@ -2021,7 +2093,7 @@ function answer(qi,order,pos){
   head.focus({preventScroll:true}); reveal(card);
   if(stock){ say(headText+" You have "+ammoWords()+". The enemy has "+S.eAmmo+"."+(last?" That was the last question. Start the battle.":"")); return; }
   if(ok){ S.phase="fire"; setTargeting(true,"Your shot: pick any square"); if(S.enemy.shots[S.focus]){ const free=S.enemy.shots.findIndex(v=>!v); if(free>-1) moveFocus(free,false); } }
-  say(ok?(promo?"Correct. You are promoted to "+promo+". ":"Correct. ")+"Pick any square on the enemy grid to fire.":"Not quite.");
+  say(ok?(promo?"Correct. You are promoted to "+promo+". ":"Correct. ")+"Pick any square on the enemy grid to fire.":"Not quite."+lostText);
 }
 function reveal(node){ document.querySelector(".field").classList.remove("atgrid"); try{ node.scrollIntoView({block:"nearest",behavior:"auto"}); }catch(e){} tellHost(node); }
 function tellHost(node){ if(window.parent===window) return; setTimeout(()=>{ try{ const r=node.getBoundingClientRect(); window.parent.postMessage({type:"iframe-scroll",id:"vital-strike",top:Math.max(0,Math.round(r.top+window.scrollY)-12)},"*"); }catch(e){} },60); }
@@ -2079,9 +2151,9 @@ function finishStock(){
 function strike(k){
   const cell=eCell(k), si=S.enemy.map[k]; cell.classList.add("shot");
   if(si===-1){ S.enemy.shots[k]=1; cell.classList.add("miss"); cell.setAttribute("aria-label",name(k)+", miss"); missFx("enemy",k); return {hit:false}; }
-  S.enemy.shots[k]=2; const sh=S.enemy.ships[si]; sh.hits++;
+  S.enemy.shots[k]=2; const sh=S.enemy.ships[si]; sh.hits++; addScore(PTS.hit);
   cell.classList.add("hit"); cell.querySelector(".mark").textContent="\u2715"; cell.setAttribute("aria-label",name(k)+", hit"); hitFx("enemy",k);
-  if(sh.hits===sh.len){ sh.sunk=true; sh.cells.forEach((ci,j)=>{const c=eCell(ci); c.classList.add("ship","sunk"); c.dataset.o=sh.horiz?"h":"v"; c.dataset.end=j===0?"start":j===sh.len-1?"end":"mid"; c.setAttribute("aria-label",name(ci)+", hit, enemy "+sh.name+" sunk");}); return {hit:true,sunk:sh}; }
+  if(sh.hits===sh.len){ sh.sunk=true; addScore(PTS.ship); sh.cells.forEach((ci,j)=>{const c=eCell(ci); c.classList.add("ship","sunk"); c.dataset.o=sh.horiz?"h":"v"; c.dataset.end=j===0?"start":j===sh.len-1?"end":"mid"; c.setAttribute("aria-label",name(ci)+", hit, enemy "+sh.name+" sunk");}); return {hit:true,sunk:sh}; }
   return {hit:true};
 }
 async function fireStock(i){
@@ -2126,12 +2198,12 @@ async function fireAt(i){
     missFx("enemy",i); status("Miss at "+name(i),"Answer the next question to fire again."); say("Miss at "+name(i)+".");
     await sleep(1100); if(S.phase==="anim") nextQuestion(); return;
   }
-  S.enemy.shots[i]=2; const sh=S.enemy.ships[si]; sh.hits++;
+  S.enemy.shots[i]=2; const sh=S.enemy.ships[si]; sh.hits++; addScore(PTS.hit);
   cell.classList.add("hit"); cell.querySelector(".mark").textContent="✕"; cell.setAttribute("aria-label",name(i)+", hit");
   hitFx("enemy",i);
   let msg="Hit at "+name(i)+".";
   if(sh.hits===sh.len){
-    sh.sunk=true; sh.cells.forEach((ci,k)=>{const c=eCell(ci); c.classList.add("ship","sunk"); c.dataset.o=sh.horiz?"h":"v"; c.dataset.end=k===0?"start":k===sh.len-1?"end":"mid"; c.setAttribute("aria-label",name(ci)+", hit, enemy "+sh.name+" sunk");});
+    sh.sunk=true; addScore(PTS.ship); sh.cells.forEach((ci,k)=>{const c=eCell(ci); c.classList.add("ship","sunk"); c.dataset.o=sh.horiz?"h":"v"; c.dataset.end=k===0?"start":k===sh.len-1?"end":"mid"; c.setAttribute("aria-label",name(ci)+", hit, enemy "+sh.name+" sunk");});
     msg+=" You sank the enemy "+sh.name+"."; toast(boardEl("enemy"),"Enemy "+sh.name+" sunk"); if(use3d) G3.sink("enemy",sh); await sleep(250); sfx.sunk();
   }
   hud(); say(msg);
@@ -2200,7 +2272,7 @@ function show(id){
 function start(){
   audio(); stopMusic(); ocean(true); $("resumeBtn").hidden=true;
   S={phase:"question",enemy:makeFleet(),me:makeFleet(),deck:[],retry:[],last:-1,asked:0,correct:0,missed:new Set(),ai:[],focus:24,
-     mode:MODE,total:STOCK_Q,ammo:0,blast:0,eAmmo:0,streak:0,useBlast:false,turn:"me"};
+     mode:MODE,total:STOCK_Q,ammo:0,blast:0,eAmmo:0,streak:0,useBlast:false,turn:"me",score:0,missRun:0};
   show("play"); buildBoards(); hud(); nextQuestion();
 }
 /* won is true or false. In stockpile mode, "out" is true when both sides ran out of missiles, and won is null for a draw. */
@@ -2210,13 +2282,25 @@ function finish(won,out){
   $("endH").textContent=out?(won===true?"You won the battle.":won===false?"The enemy won the battle.":"The battle is a draw."):won?"You sank the enemy fleet.":"Your fleet went down.";
   $("endLead").textContent=out?"You sank "+(4-afloat(S.enemy))+" of 4 enemy ships and lost "+(4-afloat(S.me))+" of 4 of your own. Whoever sinks more ships wins.":
     won?"Every shot you fired was earned with a correct answer.":"Review the questions below, then play again to earn more shots.";
-  $("endCorrect").textContent=S.correct; $("endAsked").textContent=S.asked; $("endSunk").textContent=4-afloat(S.enemy);
+  $("endCorrect").textContent=S.correct; $("endAsked").textContent=S.asked; $("endSunk").textContent=4-afloat(S.enemy); $("endLost").textContent=4-afloat(S.me);
+  if(afloat(S.enemy)===0&&!S.fleetBonus){ S.fleetBonus=true; addScore(PTS.fleet); }
+  const result=won===true?"won":won===false?"lost":"draw";
+  $("end").classList.remove("won","lost","draw"); $("end").classList.add(result);
+  $("endVerdict").textContent=result==="won"?"Victory":result==="lost"?"Defeat":"Draw";
+  const old=bestScore(S.mode,S.score);
+  const bestText=old===null?"This is your first score in this mode.":S.score>old?"New best. Your last best was "+old.toLocaleString()+".":"Your best in this mode is "+old.toLocaleString()+".";
+  $("endBest").textContent=bestText;
+  $("endPoints").textContent="Points: right answer "+PTS.right+", hit "+PTS.hit+", ship sunk "+PTS.ship+", whole fleet "+PTS.fleet+". A wrong answer costs "+PTS.wrong+", and a second miss in a row costs "+(PTS.wrong*2)+".";
+  /* the score counts up, unless reduced motion is on */
+  const num=$("endScoreNum"), final=S.score; num.dataset.final=String(final);
+  if(RM.matches||!final) num.textContent=final.toLocaleString();
+  else{ const t0=performance.now(), dur=1300; const tick=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); num.textContent=Math.round(final*e).toLocaleString(); if(k<1&&num.dataset.final===String(final)) requestAnimationFrame(tick); else num.textContent=final.toLocaleString(); }; requestAnimationFrame(tick); }
   const ul=$("review"); ul.textContent="";
   S.missed.forEach(qi=>{ const q=QS()[qi]; ul.appendChild(el("li",null,[el("b",{text:q.q}),el("p",{text:"Answer: "+q.a[0][0]+". "+q.a[0][1]})])); });
-  $("reviewH").hidden=ul.hidden=S.missed.size===0;
+  document.querySelector(".deb-review").hidden=S.missed.size===0;
   show("end"); $("endH").focus({preventScroll:true}); reveal($("endEyebrow"));
   if(won){ sfx.win(); fireworks(); } else if(won===false) sfx.lose(); else sfx.right();
-  say($("endH").textContent);
+  say($("endH").textContent+" Score "+S.score.toLocaleString()+". "+bestText);
 }
 function menu(){ show("start"); }
 showRank();
