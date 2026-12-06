@@ -217,3 +217,8 @@ Not tested
 - The live Supabase connection. The test machine cannot reach supabase.co, so the real server path has only been checked against Supabase's documentation. It needs one real match between two devices.
 - The Send an invite button's share sheet and text message link (they need a real phone).
 - A real phone, Safari, a screen reader, the Kajabi embed.
+
+## December 6, 2026: opening inside an embed, Topic menu loading (Build 1206-12)
+
+- Opening inside an embed: while the opening story and title play, the page behind them is hidden and cut to the same height, so the start screen no longer shows underneath on a phone. The frame grows to full height when the opening ends. Tested in a phone-sized host page that resizes the frame from the height message.
+- Topic menu: after a subject is checked the list shows "Loading the topics." and then fills in one go. The built-in starter sets are listed only if a subject's course cards cannot be loaded. Topics checked before a second subject is added stay checked. Tested with a slowed download.

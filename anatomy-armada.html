@@ -96,7 +96,9 @@ h1 span{color:#8A3324}
 .intro{position:fixed;inset:0;z-index:100;background:#141416;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease}
 .intro.bye{opacity:0;pointer-events:none}
 /* Inside an embed the page can be much taller than the screen, so the opening keeps to the top part where it can be seen. */
-.framed .intro{position:absolute;inset:0 0 auto 0;height:min(100%,150vw,760px)}
+.framed .intro{position:absolute;inset:0 0 auto 0;height:min(150vw,760px)}
+/* While the opening plays inside an embed, the page behind it is hidden and cut to the same height, so nothing shows underneath. */
+.framed body:has(#intro:not([hidden]):not(.bye)) .wrap{visibility:hidden;height:min(150vw,760px);overflow:hidden;box-sizing:border-box}
 .introstage{position:absolute;inset:0;display:grid;place-items:center}
 .intro:focus{outline:none}
 .introcta{position:absolute;left:0;right:0;bottom:9%;z-index:3;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.8s ease}
@@ -503,7 +505,7 @@ h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4p
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-11</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-12</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
 
@@ -2711,8 +2713,13 @@ const openGroups=new Set();
 function buildMenu(){
   const keep=new Set(pickedTopics()), whole=new Set(groupBoxes.filter(g=>g.boxes.length&&g.boxes.every(b=>b.checked)).map(g=>g.name)), sb=pickedSubjects(), menu=$("topicMenu");   /* a body system that was fully checked stays fully checked when a second subject adds topics to it */ menu.textContent=""; topicBoxes=[]; groupBoxes=[];
   if(!sb.length){ menu.appendChild(el("p",{class:"ddempty",text:"Check Anatomy or Physiology first."})); return; }
+  /* While a subject's cards are still loading the list stays empty, then fills in one go. Topics already checked are remembered. */
+  if(buildMenu.held){ buildMenu.held.forEach(k=>keep.add(k)); }
+  if(sb.some(k=>SUBJECTS[k].state==="new"||SUBJECTS[k].state==="loading")){ buildMenu.held=keep; menu.appendChild(el("p",{class:"ddempty",text:"Loading the topics."})); return; }
+  buildMenu.held=null;
   GROUPS.forEach((g,gi)=>{
-    const members=g.ids.map(id=>TOPICS.find(x=>x.key===id)).filter(x=>x&&sb.indexOf(x.subject)>-1); if(!members.length) return;
+    /* the built-in starter set is listed only when a subject's course cards could not be loaded */
+    const members=g.ids.map(id=>TOPICS.find(x=>x.key===id)).filter(x=>x&&sb.indexOf(x.subject)>-1&&(x.group!=="Starter sets"||SUBJECTS[x.subject].state==="missing")); if(!members.length) return;
     const gb=el("input",{type:"checkbox",id:"tg_"+gi}), open=openGroups.has(g.name);
     const more=el("button",{type:"button",class:"ddmore","aria-expanded":String(open),"aria-controls":"tl_"+gi,"aria-label":"Show the topics in "+g.name,text:open?"\u2212":"+"});
     const list=el("div",{id:"tl_"+gi,class:"ddlist"}); list.hidden=!open;
