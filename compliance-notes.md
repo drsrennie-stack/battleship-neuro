@@ -179,3 +179,12 @@ Not tested
 Known limits
 - Enemy shots do not have a scene yet. They use the earlier effect.
 - Ships are built from two flat pictures each, so a view from directly ahead or astern looks stepped. Scene cameras stay at side and three-quarter angles.
+
+## December 6, 2026: night board, enemy shot scenes, deeper red, opening inside an embed (Build 1206-9)
+
+- Board: the 3D battlefield and the flat board now use the same night look as the battle scenes: near-black sea, moonlight, amber grid lines. Grid lines are amber on near black (about 8:1). Hit and miss marks did not change.
+- Enemy shots now have a scene too: a threat warning, the incoming missile, then "Missed us", "We are hit" or "Ship lost". About 3.5 seconds, or about 7 when a ship is lost. Same Skip and Turn scenes off buttons, same reduced motion rule, same fallback.
+- Red: "Strike" in the title and the Defeat title are #C8321F. On the soft black background that is 3.4:1, which passes for large text (1.4.3 allows 3:1 at this size). It is not used for body text.
+- Opening inside an embed: when the game sits inside another page (Kajabi), the opening story, title and Press start button now stay in the top part of the frame (at most 760 px tall, or one and a half times the width on phones), so they are on screen on a phone.
+- Tested in Chromium: player and enemy scenes at desktop and phone size, the night board in 3D and flat, the opening inside a tall frame at phone width. No script errors.
+- Not tested: a real phone, Safari, a screen reader, the live Kajabi page.

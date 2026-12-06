@@ -126,7 +126,7 @@ function artShip(key,L,num,o){ o=o||{};
   return g;
 }
 const SPEC={dd:[54,[.115,.75,.235,.9]],cv:[80,[.08,.65,.19,.79],{S:[-1,-.9,-.78,-.62,-.46,-.34,-.2,1],c:-.62,r:[.09,.2,.35],minUp:.2}],ss:[58,[.29,.3,.37,.5],{water:.3}],pb:[44,[.1,.66,.24,.86]]};
-const mine=artShip("dd",54,SPEC.dd[1]), foes={}; let foe=null, MISS=false, SC=1, GRID="", FOVK=1;
+const mine=artShip("dd",54,SPEC.dd[1]), foes={}; let foe=null, INC=false, MISS=false, SC=1, GRID="", FOVK=1;
 const MINE=new THREE.Vector3(-70,0,10), FOE=new THREE.Vector3(170,0,-46);
 mine.position.copy(MINE); mine.rotation.y=.18; scene.add(mine);
 
@@ -185,7 +185,7 @@ const mono=px=>"700 "+px+"px 'Plus Jakarta Sans',system-ui,sans-serif";
 function drawHud(t,u,range){
   const W=hc.width, H=hc.height, g=hg, k=W/1280; g.clearRect(0,0,W,H); g.lineCap="butt";
   /* --- target box: brackets close in on the ship, then lock and turn red --- */
-  const showBox=(t>.55&&t<T.LAUNCH+.2)||(t>T.CHASE+.5&&t<T.IMPACT-.12);
+  const showBox=!INC&&((t>.55&&t<T.LAUNCH+.2)||(t>T.CHASE+.5&&t<T.IMPACT-.12));
   if(showBox){
     tmp.set(FOE.x,7,FOE.z).project(cam);
     if(tmp.z<1&&Math.abs(tmp.x)<1.2&&Math.abs(tmp.y)<1.2){
@@ -217,14 +217,14 @@ function drawHud(t,u,range){
   g.strokeStyle=AMBER; g.lineWidth=1.6*k; g.beginPath(); g.moveTo(rx,ry); g.lineTo(rx+Math.cos(sw)*R,ry+Math.sin(sw)*R); g.stroke();
   const fade=a=>{ let d=(sw-a)%(Math.PI*2); if(d<0) d+=Math.PI*2; return Math.exp(-d/SWEEP*1.5); };
   const scale=R*.72/Math.hypot(FOE.x-MINE.x,FOE.z-MINE.z), bx=rx+(FOE.x-MINE.x)*scale, by=ry+(FOE.z-MINE.z)*scale;
-  if(!gone&&!MISS){ const f=fade(tgtAngle), hot=t>T.IMPACT; g.fillStyle=RED; g.shadowColor=RED; g.shadowBlur=10*k*f; g.globalAlpha=(hot?(.35+.65*Math.abs(Math.sin(t*9))):1)*(.25+.75*f);
+  if(!gone&&!MISS&&!INC){ const f=fade(tgtAngle), hot=t>T.IMPACT; g.fillStyle=RED; g.shadowColor=RED; g.shadowBlur=10*k*f; g.globalAlpha=(hot?(.35+.65*Math.abs(Math.sin(t*9))):1)*(.25+.75*f);
     g.beginPath(); g.arc(bx,by,(3.4+2.2*f)*k,0,7); g.fill(); g.globalAlpha=.5*f; g.lineWidth=1.2*k; g.strokeStyle=RED; g.beginPath(); g.arc(bx,by,(6+9*(1-f))*k,0,7); g.stroke(); g.globalAlpha=1; g.shadowBlur=0; }
   if(t>T.LAUNCH&&t<T.IMPACT){ const mx=rx+(p.x-MINE.x)*scale, my=ry+(p.z-MINE.z)*scale; g.strokeStyle="rgba(255,255,255,.5)"; g.setLineDash([3*k,3*k]); g.beginPath(); g.moveTo(rx,ry); g.lineTo(mx,my); g.stroke(); g.setLineDash([]); g.fillStyle="#fff"; g.fillRect(mx-2*k,my-2*k,4*k,4*k); }
   g.fillStyle=AMBER; g.beginPath(); g.moveTo(rx+5*k,ry); g.lineTo(rx-4*k,ry-3.5*k); g.lineTo(rx-4*k,ry+3.5*k); g.closePath(); g.fill();      /* own ship */
   g.restore();
   g.strokeStyle=AMBER; g.lineWidth=1.6*k; g.beginPath(); g.arc(rx,ry,R,0,7); g.stroke();
   for(let i=0;i<36;i++){ const a=i*Math.PI/18, l=(i%9===0?7:3.5)*k; g.beginPath(); g.moveTo(rx+Math.cos(a)*R,ry+Math.sin(a)*R); g.lineTo(rx+Math.cos(a)*(R+l),ry+Math.sin(a)*(R+l)); g.stroke(); }
-  g.fillStyle=gone?RED:AMBER; g.font=mono(10.5*k); g.textAlign="left"; g.textBaseline="alphabetic"; g.fillText(gone?"CONTACT LOST":"SURFACE SEARCH  5 NM",rx-R,ry-R-12*k);
+  g.fillStyle=(gone||INC)?RED:AMBER; g.font=mono(10.5*k); g.textAlign="left"; g.textBaseline="alphabetic"; g.fillText(INC?"THREAT INBOUND":gone?"CONTACT LOST":"SURFACE SEARCH  5 NM",rx-R,ry-R-12*k);
 }
 function draw(t){
   seaAt(t);
@@ -272,11 +272,12 @@ function draw(t){
 
   /* ---------- heads-up text ---------- */
   const range=clamp(4.2*(1-clamp((u-.16)/.84,0,1)),0,4.2), tti=Math.max(0,T.IMPACT-t);
-  $("hTR").textContent=t<T.IMPACT?(MISS?"Target: grid "+GRID+" // Bearing 074":"Target: surface contact // Bearing 074"):MISS?"Splash point":"Battle damage assessment";
-  $("hBL").textContent=t<T.LAUNCH?"Weapons free":t<T.IMPACT?"Missile away":MISS?"No contact":"Impact confirmed";
+  $("hTR").textContent=INC?(t<T.IMPACT?"Incoming missile // Bearing 254":MISS?"Splash point":"Damage report"):t<T.IMPACT?(MISS?"Target: grid "+GRID+" // Bearing 074":"Target: surface contact // Bearing 074"):MISS?"Splash point":"Battle damage assessment";
+  $("hBL").textContent=INC?(t<T.IMPACT?"Brace for impact":MISS?"Missed us":"We are hit"):t<T.LAUNCH?"Weapons free":t<T.IMPACT?"Missile away":MISS?"No contact":"Impact confirmed";
   $("hBR").textContent=t<T.LAUNCH?"Range 4.2 NM":t<T.IMPACT?"Range "+range.toFixed(1)+" NM // Impact in "+tti.toFixed(1)+" s":"";
   const big=$("hBig"); let word="", red=false;
   if(t>LOCK+.05&&t<2.9) word=MISS?"Grid "+GRID:"Target locked"; else if(t>T.LAUNCH+.1&&t<T.LAUNCH+1.3) word="Missile away"; else if(a>.4&&a<2.2){ word=MISS?"Miss":"Direct hit"; red=!MISS; } else if(t>T.SINK+1.5){ word="Target destroyed"; red=true; }
+  if(INC){ word=""; red=true; if(t>T.CHASE&&t<T.IMPACT-.5){ if(Math.sin(t*9)>-.3) word="Incoming"; } else if(a>.4&&a<2.2){ word=MISS?"Missed us":"We are hit"; red=!MISS; } else if(t>T.SINK+1.5) word="Ship lost"; }
   if(word){ big.textContent=word; big.classList.toggle("red",red); } big.style.opacity=word?1:0;
   drawHud(t,u,range);
   renderer.render(scene,cam);
@@ -284,6 +285,7 @@ function draw(t){
 
 /* ---------- the three cuts. Each row is [from, to, speed] on the full 18 second shot. ---------- */
 const CUTS={miss:[[2.3,3,1.2],[3,4.8,2],[4.8,9.35,3.2],[9.35,10.9,1.1]],hit:[[2.3,3,1.2],[3,4.8,2],[4.8,9.35,3.2],[9.35,11.2,1.1]],sink:[[1.2,3,1.2],[3,4.8,1.5],[4.8,9.35,2.2],[9.35,11.5,1],[11.5,18.5,1.75]]};
+const CUTS_IN={miss:[[4.8,9.35,2.6],[9.35,10.9,1.1]],hit:[[4.8,9.35,2.6],[9.35,11.2,1.1]],sink:[[4.8,9.35,2.4],[9.35,11.5,1],[11.5,18.5,2]]};
 let CUT=CUTS.hit;
 const total=()=>CUT.reduce((s,g)=>s+(g[1]-g[0])/g[2],0);
 const shotAt=r=>{ for(const g of CUT){ const d=(g[1]-g[0])/g[2]; if(r<=d) return g[0]+r*g[2]; r-=d; } return CUT[CUT.length-1][1]; };
@@ -312,6 +314,7 @@ function sounds(AC){
   /* fire control: radio click, searching beeps, lock tone, radar ping with an echo */
   click(.5,.2); for(let x=.6;x<LOCK;x+=.19) tone(x,.07,.07,2100,2100,"square"); if(!MISS){ tone(LOCK,.8,.08,2400,2400,"square"); tone(2.35,.35,.08,2400,2400,"square"); } click(LOCK+.85,.2);
   if(!MISS){ let a=tgtAngle; while(a<0) a+=Math.PI*2; for(let n=0;n<8;n++){ const at=(a+n*Math.PI*2)/SWEEP; if(at<T.SINK+4) tone(at,.5,.09,1480,1440,"sine",{att:.01,echo:true}); } }
+  if(INC) for(let x=T.CHASE,k=0;x<T.IMPACT-.3;x+=.42,k++) tone(x,.2,.13,k%2?660:880,k%2?660:880,"square",{att:.01});   /* threat alarm, two notes */
   /* tension: a low note that swells up to the launch, and again up to the hit */
   tone(1.2,T.LAUNCH-1.2,.16,55,58,"sawtooth",{att:1,span:true}); tone(T.CHASE,T.IMPACT-T.CHASE,.2,49,73,"sawtooth",{att:1.2,span:true});
   /* launch: a hard crack, a low blast, a roar that climbs, and crackle as the booster lights */
@@ -345,7 +348,7 @@ function play(o){ return new Promise(res=>{
   busy=true; let done=false, raf=0, started=0, wait=0; const prev=document.activeElement;
   const end=ok=>{ if(done) return; done=true; cancelAnimationFrame(raf); clearTimeout(wait); ready=null; stopSound(); root.hidden=true; if(root.parentNode) root.parentNode.removeChild(root); busy=false; try{ if(prev&&prev.focus) prev.focus({preventScroll:true}); }catch(e){} res(ok); };
   try{
-    CUT=CUTS[o.kind]; GRID=o.grid||""; setTarget(o.kind==="miss"?null:o.ship);
+    INC=!!o.incoming; CUT=(INC?CUTS_IN:CUTS)[o.kind]; GRID=o.grid||""; setTarget(o.kind==="miss"?null:o.ship); $("hTL").textContent=INC?"Vital Strike // Threat warning":"Vital Strike // Fire control";
     o.host.appendChild(root); root.hidden=false; place(o); size(); hudSize(); draw(CUT[0][0]);
     $("skip").onclick=()=>end(true); $("off").onclick=()=>{ try{ if(o.onOff) o.onOff(); }catch(e){} end(true); };
     const go=()=>{ if(done) return; if(o.ac){ try{ sounds(o.ac); }catch(e){} } started=performance.now(); const len=total();
@@ -356,6 +359,6 @@ function play(o){ return new Promise(res=>{
 }); }
 /* load every ship up front so the first scene does not wait */
 Object.keys(SPEC).forEach(k=>{ if(!foes[k]){ const V=SPEC[k], s=artShip(k,V[0],V[1],V[2]); s.position.copy(FOE); s.rotation.y=2.36; s.visible=false; scene.add(s); foes[k]=s; } });
-return {play, draw, shotAt, total, setTarget, size, hudSize, place, root, cuts:CUTS, setCut:k=>{ CUT=CUTS[k]; }};
+return {play, draw, shotAt, total, setTarget, size, hudSize, place, root, cuts:CUTS, setCut:(k,inc)=>{ INC=!!inc; CUT=(INC?CUTS_IN:CUTS)[k]; }};
 }
 })();

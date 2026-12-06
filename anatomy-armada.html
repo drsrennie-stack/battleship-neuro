@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#141416; --deep:#1C1C1F; --sea:#10214A; --sea2:#16306A;
+  --ink:#141416; --deep:#1C1C1F; --sea:#0B1118; --sea2:#16212C;
   --line:rgba(255,255,255,.16); --white:#FFFFFF; --soft:#D5DAE6;
   --gold:#E0B861; --red:#EE7A8B; --hit:#D8374F; --maroon:#8A3324;
   --navy:#1E3D4C; --navy-tint:#EDF1F3; --hull:#9FB0CC; --hull-dark:#4B5873;
@@ -72,6 +72,8 @@ h1 span{color:#8A3324}
 #help .steps strong{display:inline;font-family:var(--display);font-weight:800;color:#D2604E;margin:0}
 .intro{position:fixed;inset:0;z-index:100;background:#141416;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease}
 .intro.bye{opacity:0;pointer-events:none}
+/* Inside an embed the page can be much taller than the screen, so the opening keeps to the top part where it can be seen. */
+.framed .intro{position:absolute;inset:0 0 auto 0;height:min(100%,150vw,760px)}
 .introstage{position:absolute;inset:0;display:grid;place-items:center}
 .intro:focus{outline:none}
 .introcta{position:absolute;left:0;right:0;bottom:9%;z-index:3;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.8s ease}
@@ -158,7 +160,7 @@ dialog::backdrop{background:rgba(8,8,9,.82)}
 .lookhere{outline:3px solid #E0B861;outline-offset:3px}
 .popbar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
 .poptitle{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
-.poptitle span{color:#8A3324}
+.poptitle span{color:#C8321F}
 .popbar .hud{margin:0;flex:1 1 400px;max-width:640px}
 .popbar .hud div{padding:6px 14px}
 .popbar .hud dd{font-size:1.05rem}
@@ -181,7 +183,7 @@ h2 small{font-family:var(--body);font-weight:500;font-size:.9rem;color:var(--sof
 .cols{grid-column:2;display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
 .rows{grid-row:2;display:grid;grid-template-rows:repeat(7,1fr);align-items:center}
 .cols span,.rows span{font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.08em}
-.sea{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(7,1fr);position:relative;overflow:hidden;border-radius:12px;aspect-ratio:1;background:linear-gradient(160deg,var(--sea2),var(--sea) 55%,#0B1840);border:1px solid var(--line)}
+.sea{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(7,1fr);position:relative;overflow:hidden;border-radius:12px;aspect-ratio:1;background:linear-gradient(160deg,var(--sea2),var(--sea) 55%,#06090D);border:1px solid var(--line)}
 .sea::before{content:"";position:absolute;inset:-14px 0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44'%3E%3Cpath d='M0 22 Q30 8 60 22 T120 22' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='64' viewBox='0 0 190 64'%3E%3Cpath d='M0 32 Q47.5 12 95 32 T190 32' fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='3'/%3E%3C/svg%3E");background-size:120px 44px,190px 64px;animation:waves 10s linear infinite,bob 4.5s ease-in-out infinite alternate;pointer-events:none}
 .sea.targeting::after{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,rgba(224,184,97,0) 0deg 290deg,rgba(224,184,97,.28) 360deg);animation:sweep 3.4s linear infinite;pointer-events:none}
 @keyframes waves{to{background-position:120px 0,-190px 0}}
@@ -207,7 +209,7 @@ button.cell:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-in
 .fleet .board{max-width:220px}
 .toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);background:var(--white);color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.15rem;padding:12px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:6;white-space:nowrap;pointer-events:none}
 
-.stage{grid-area:stage;position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#0a1830;box-shadow:0 22px 46px rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.45)}
+.stage{grid-area:stage;position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#0a1118;box-shadow:0 22px 46px rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.45)}
 .stage canvas{display:block;width:100%;height:100%;touch-action:manipulation}
 .stagehint{position:absolute;left:12px;top:10px;margin:0;padding:6px 14px;border-radius:999px;background:rgba(20,20,22,.78);color:var(--white);font-size:.9rem;font-weight:700;pointer-events:none}
 .stage.targeting .stagehint{background:var(--gold);color:var(--ink)}
@@ -310,7 +312,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
 .debrief .eyebrow{letter-spacing:.34em;margin:0 0 6px}
 .verdict{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(3rem,13vw,7.5rem);line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
   text-shadow:0 0 28px rgba(224,184,97,.55),0 4px 0 rgba(0,0,0,.6);animation:stamp 620ms cubic-bezier(.2,.9,.25,1.15) both}
-.debrief.lost .verdict{color:#E2705E;text-shadow:0 0 28px rgba(210,96,78,.55),0 4px 0 rgba(0,0,0,.6)}
+.debrief.lost .verdict{color:#C8321F;text-shadow:0 0 28px rgba(200,50,31,.6),0 4px 0 rgba(0,0,0,.6)}
 .debrief.draw .verdict{color:var(--white);text-shadow:0 0 28px rgba(255,255,255,.4),0 4px 0 rgba(0,0,0,.6)}
 .debrief h2{display:block;margin:14px 0 6px;font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:700}
 .debrief .lead{margin:0 auto 4px;font-size:1rem;max-width:40rem}
@@ -383,7 +385,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
 .herotext{padding:26px 34px 90px}
 .hero .eyebrow{letter-spacing:.34em}
 h1{font-size:clamp(3rem,9.5vw,6.4rem);text-transform:uppercase;letter-spacing:.02em;line-height:.95;text-shadow:0 0 34px rgba(224,184,97,.25),0 4px 0 rgba(0,0,0,.55)}
-h1 span{display:block;color:#C24A36;text-shadow:0 0 30px rgba(194,74,54,.45),0 4px 0 rgba(0,0,0,.55)}
+h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4px 0 rgba(0,0,0,.55)}
 .setup{position:relative;margin:-70px 14px 0;padding:20px 22px 24px;border:1px solid var(--line);border-radius:8px;
   background:linear-gradient(rgba(18,18,20,.94),rgba(18,18,20,.94)),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px);
   box-shadow:0 26px 60px rgba(0,0,0,.6)}
@@ -474,7 +476,7 @@ h1 span{display:block;color:#C24A36;text-shadow:0 0 30px rgba(194,74,54,.45),0 4
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-8</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-9</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
 
@@ -1584,6 +1586,7 @@ expert: [
 const N=7, COLS="ABCDEFG";
 const FLEET=[{name:"carrier",len:4},{name:"destroyer",len:3},{name:"submarine",len:3},{name:"patrol boat",len:2}];
 const $=id=>document.getElementById(id);
+if(window.parent!==window) document.documentElement.classList.add("framed");
 const RM=window.matchMedia("(prefers-reduced-motion: reduce)");
 const sleep=ms=>new Promise(r=>setTimeout(r,RM.matches?Math.min(ms,250):ms));
 const rnd=n=>Math.floor(Math.random()*n);
@@ -1952,15 +1955,15 @@ const G3=(function(){
       stage=$("stage"); canvas=stage.querySelector("canvas"); va=new THREE.Vector3(); vb=new THREE.Vector3();
       R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
       R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75)); R.outputEncoding=THREE.sRGBEncoding;
-      scene=new THREE.Scene(); const fog=new THREE.Color(0x0a1830); scene.background=fog;
+      scene=new THREE.Scene(); const fog=new THREE.Color(0x0a1118); scene.background=fog;
       cam=new THREE.PerspectiveCamera(38,4/3,.5,400);
       const sun=new THREE.Vector3(-.42,.36,-.83).normalize();
-      scene.add(new THREE.HemisphereLight(0xc4d6ff,0x1c2738,.95));
-      const dl=new THREE.DirectionalLight(0xffd7a3,1.35); dl.position.copy(sun).multiplyScalar(60); scene.add(dl);
+      scene.add(new THREE.HemisphereLight(0x9db4d6,0x10151c,.8));
+      const dl=new THREE.DirectionalLight(0xc9dcf5,1.15); dl.position.copy(sun).multiplyScalar(60); scene.add(dl);
       flashLight=new THREE.PointLight(0xffa64d,0,34,2); scene.add(flashLight);
       const geo=new THREE.PlaneGeometry(300,300,240,240); geo.rotateX(-Math.PI/2);
-      wu={uT:{value:0},uTarget:{value:0},uSun:{value:sun},uSunCol:{value:new THREE.Vector3(1,.76,.46)},uDeep:{value:new THREE.Vector3(.012,.055,.13)},uShal:{value:new THREE.Vector3(.03,.17,.3)},
-          uSkyT:{value:new THREE.Vector3(.10,.2,.42)},uSkyH:{value:new THREE.Vector3(.80,.62,.46)},uFog:{value:new THREE.Vector3(.012,.03,.085)},
+      wu={uT:{value:0},uTarget:{value:0},uSun:{value:sun},uSunCol:{value:new THREE.Vector3(.78,.86,1)},uDeep:{value:new THREE.Vector3(.004,.011,.02)},uShal:{value:new THREE.Vector3(.012,.036,.06)},
+          uSkyT:{value:new THREE.Vector3(.012,.024,.05)},uSkyH:{value:new THREE.Vector3(.24,.14,.1)},uFog:{value:new THREE.Vector3(.008,.014,.022)},
           uGA:{value:new THREE.Vector4(0,0,CELL,N)},uGB:{value:new THREE.Vector4(0,0,CELL,N)},uHi:{value:new THREE.Vector3(-1,-1,0)}};
       const water=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:wu,
         vertexShader:`uniform float uT;varying vec3 vW;float H(vec2 p,float t){float h=0.;${glH}return h;}
@@ -1978,7 +1981,7 @@ const G3=(function(){
             vec3 col=mix(uDeep,uShal,clamp(.5+vW.y*1.5,0.,1.))*dif;col=mix(col,sky,fr*.85)+spec;
             vec2 la=(vW.xz-uGA.xy)/uGA.z,lb=(vW.xz-uGB.xy)/uGB.z;float ia=inside(la,uGA.w),ib=inside(lb,uGB.w);
             col+=vec3(.012,.03,.055)*(ia+ib);
-            float pulse=.6+.4*sin(uT*3.2);vec3 lc=vec3(.72,.8,.95);
+            float pulse=.6+.4*sin(uT*3.2);vec3 lc=vec3(.88,.72,.38);
             col=mix(col,mix(lc,vec3(1.,.76,.3),uTarget),line(lb,uGB.w)*mix(.42,.6+.35*pulse,uTarget));
             col=mix(col,lc,line(la,uGA.w)*.42);
             if(uHi.z>0.&&ib>0.){vec2 c=floor(lb);if(c.x==uHi.x&&c.y==uHi.y)col=mix(col,vec3(1.,.8,.35),.42*uHi.z);}
@@ -2232,16 +2235,16 @@ function finishStock(){
 const SHIPART={"carrier":"cv","destroyer":"dd","submarine":"ss","patrol boat":"pb"};
 let cineOn=true; try{ cineOn=localStorage.getItem("vsCine")!=="off"; }catch(e){}
 function setCine(on){ cineOn=on; try{ localStorage.setItem("vsCine",on?"on":"off"); }catch(e){} const b=$("cineBtn"); if(b){ b.setAttribute("aria-pressed",String(on)); b.textContent="Scenes: "+(on?"On":"Off"); b.hidden=!(window.VSCine&&VSCine.ok)||RM.matches; } }
-/* Plays the scene for a shot at square i (cells lists every square the shot covers). Falls back to the plain shot if scenes are off or cannot run. */
-async function shotScene(i,cells){
-  const C=window.VSCine; if(!C||!C.ok||!cineOn||RM.matches) return shot("enemy",i);
+/* Plays the scene for a shot at square i (cells lists every square the shot covers; side is the fleet being fired on). Falls back to the plain shot if scenes are off or cannot run. */
+async function shotScene(i,cells,side){
+  side=side||"enemy"; const F=S[side], C=window.VSCine; if(!C||!C.ok||!cineOn||RM.matches) return shot(side,i);
   let kind="miss", ship=null; const add={};
-  for(const k of cells){ const si=S.enemy.map[k]; if(si===-1||S.enemy.shots[k]) continue; const sh=S.enemy.ships[si]; add[si]=(add[si]||0)+1; if(kind==="miss"){ kind="hit"; ship=sh; } if(kind!=="sink"&&sh.hits+add[si]===sh.len){ kind="sink"; ship=sh; } }
+  for(const k of cells){ const si=F.map[k]; if(si===-1||F.shots[k]) continue; const sh=F.ships[si]; add[si]=(add[si]||0)+1; if(kind==="miss"){ kind="hit"; ship=sh; } if(kind!=="sink"&&sh.hits+add[si]===sh.len){ kind="sink"; ship=sh; } }
   if(use3d) G3.run(false);
   let played=false;
-  try{ played=await C.play({kind,ship:ship?SHIPART[ship.name]:null,grid:name(i),ac:soundOn?audio():null,host:$("pop"),anchor:use3d?$("stage"):boardEl("enemy"),onOff:()=>{ setCine(false); say("Battle scenes are off. Use the Scenes button to turn them back on."); },scroll:el=>tellHost(el)}); }catch(e){ played=false; }
+  try{ played=await C.play({kind,ship:ship?SHIPART[ship.name]:null,grid:name(i),incoming:side==="me",ac:soundOn?audio():null,host:$("pop"),anchor:use3d?$("stage"):boardEl(side),onOff:()=>{ setCine(false); say("Battle scenes are off. Use the Scenes button to turn them back on."); },scroll:el=>tellHost(el)}); }catch(e){ played=false; }
   if(use3d&&!$("play").hidden) G3.run(true);
-  if(!played) return shot("enemy",i);
+  if(!played) return shot(side,i);
 }
 /* Marks one enemy square as hit or missed and plays the effect. */
 function strike(k){
@@ -2325,7 +2328,7 @@ async function enemyTurn(){
   for(;;){
     if(S.phase!=="enemy") return;
     const i=aiPick(), cell=mCell(i);
-    await shot("me",i);
+    await shotScene(i,[i],"me");
     if(S.phase!=="enemy") return;
     const si=S.me.map[i];
     if(si===-1){
