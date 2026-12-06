@@ -111,3 +111,13 @@ Prepared by Claude for Dr. Sharilyn Rennie. Awaiting her review.
 - Rank: total correct answers on the device set a rank (Ensign to Fleet Admiral). Saved in the browser's local storage only. No name, no account, nothing sent to a server. A promotion is announced in the feedback heading and in the live region.
 - "Go to the grid" always switches to the battlefield. When the game is inside an iframe it also sends the host page a message (type "iframe-scroll") so the host can scroll to the right place.
 - A small build number shows in the footer so the loaded version can be confirmed.
+
+## Update, December 6, 2026 (stockpile mode and blast missiles)
+
+- New "How to play" menu on the start screen with two choices: Fire as you go (the game as it was) and Stockpile, then battle. It is a standard select with a label for screen readers.
+- Stockpile, then battle: the player answers 20 questions first. Each right answer adds a missile, each wrong answer gives the enemy one, and three right in a row earns a blast missile. The battle then runs until a fleet is sunk or both sides are out of missiles. A hit does not use up a missile. If the missiles run out, whoever sank more ships wins.
+- Missile counts are shown as text on every question, feedback and status card ("Your missiles", "Blast missiles", "Enemy missiles") and are read out after each answer and each shot. Nothing depends on color.
+- The blast missile is chosen with two buttons in a labeled group. Each reports whether it is pressed (aria-pressed), and the choice is announced. A blast hits the chosen square and the four squares next to it, and the result is announced as one sentence ("Blast at D4: 2 hits and 3 misses.").
+- Contrast: navy on white for the count tags and the unpressed button is 11.5:1, and white on navy for the pressed button is 11.5:1.
+- On a phone the view stops at the missile buttons when it is the player's turn, with the grid right under them.
+- Tested in Chromium: one full game in the original mode before and after the change, and full stockpile games at about 40%, 80%, 100% and 0% correct, one at phone size (390 px, touch) and one on the 3D battlefield. In every stockpile game the missile counts matched the answers given, and there were no script errors or sideways scrolling. Not tested: a real phone, Safari or Firefox, a screen reader, sound, or the page inside Kajabi.

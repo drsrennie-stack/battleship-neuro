@@ -297,6 +297,12 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
   *,*::before,*::after{animation:none!important;transition:none!important}
   .btn:hover,.opt:hover,.set:hover label{transform:none}
 }
+/* stockpile mode */
+.stockline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.stockline li{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--navy);color:var(--navy);border-radius:6px;padding:4px 10px}
+.arms{display:flex;flex-wrap:wrap;gap:8px;margin:0;scroll-margin-top:12px}
+.armbtn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--white);border:1px solid var(--navy);border-radius:6px;padding:10px 14px;cursor:pointer}
+.armbtn[aria-pressed="true"]{background:var(--navy);color:var(--white)}
 </style>
 </head>
 <body>
@@ -335,6 +341,13 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
               <option value="expert">Expert: graduate and medical level</option>
             </select>
           </div>
+          <div class="pick">
+            <label class="sr-only" for="modeSel">How to play</label>
+            <select class="ddbtn" id="modeSel" name="mode">
+              <option value="classic" selected>Fire as you go</option>
+              <option value="stock">Stockpile, then battle</option>
+            </select>
+          </div>
         </div>
         <p class="note" id="pickNote" aria-live="polite"></p>
         <div class="startrow">
@@ -348,7 +361,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1115-10</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-1</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
 
@@ -361,6 +374,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
         <li><strong>Miss,</strong> <span>and the enemy fires back.</span></li>
         <li><strong>Sink</strong> <span>all four ships to win.</span></li>
       </ul>
+  <p style="margin:0 0 24px"><strong>Stockpile, then battle:</strong> answer 20 questions first. Each right answer adds a missile to your stockpile, and each wrong answer gives the enemy one. Three right in a row earns a blast missile, which hits five squares. Then you fight the battle with what you earned. A hit does not use up a missile.</p>
   <div class="row">
     <button class="btn" id="helpClose" type="button">Got it</button>
     <button class="btn ghost" id="replayBtn" type="button" style="padding:14px 22px;font-size:12px">Replay intro</button>
@@ -1438,6 +1452,9 @@ function el(tag,props,kids){const e=document.createElement(tag);if(props)for(con
   (kids||[]).forEach(c=>e.appendChild(typeof c==="string"?document.createTextNode(c):c));return e;}
 
 let S=null, POOL=[];
+/* Two ways to play. "classic": each right answer fires a shot straight away. "stock": answer STOCK_Q questions first to
+   stockpile missiles, then fight the battle. STREAK right answers in a row earn a blast missile. */
+let MODE="classic"; const STOCK_Q=20, STREAK=3;
 const QS=()=>POOL;
 /* ---------- subjects, card banks and topics ----------
    Course cards load from the two course card banks the first time a subject is checked. Cards tagged DOK 1
@@ -1963,7 +1980,8 @@ function draw(){
   return S.deck.pop();
 }
 function nextQuestion(){
-  S.phase="question"; setTargeting(false,"Answer a question to earn a shot");
+  const stock=S.mode==="stock";
+  S.phase="question"; setTargeting(false,stock?"Answer all "+S.total+" questions to arm your fleet":"Answer a question to earn a shot");
   const qi=draw(); S.last=qi; const q=QS()[qi];
   const order=shuffle([0,1,2,3]);
   const h=el("h3",{id:"qText",tabindex:"-1",text:q.q});
@@ -1973,7 +1991,7 @@ function nextQuestion(){
     b.addEventListener("click",()=>answer(qi,order,pos));
     list.appendChild(el("li",null,[b]));
   });
-  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Question "+(S.asked+1)}),h,list]);
+  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Question "+(S.asked+1)+(stock?" of "+S.total:"")})].concat(stock?[stockLine()]:[],[h,list]));
   $("panel").textContent=""; $("panel").appendChild(card);
   h.focus({preventScroll:true}); reveal(card);
 }
@@ -1981,20 +1999,27 @@ function answer(qi,order,pos){
   if(S.phase!=="question") return;
   S.phase="feedback"; S.asked++;
   const q=QS()[qi], ok=order[pos]===0;
-  let promo=""; if(ok){ S.correct++; promo=addCorrect(); sfx.right(); } else { sfx.wrong(); S.missed.add(qi); S.retry.push({qi,at:S.asked+3}); }
+  const stock=S.mode==="stock"; let promo="", gotBlast=false;
+  if(ok){ S.correct++; promo=addCorrect(); sfx.right(); if(stock){ S.ammo++; S.streak++; if(S.streak>=STREAK){ S.streak=0; S.blast++; gotBlast=true; } } }
+  else { sfx.wrong(); S.missed.add(qi); if(stock){ S.eAmmo++; S.streak=0; } else S.retry.push({qi,at:S.asked+3}); }
   hud();
-  const head=el("p",{class:"big",id:"fbHead",tabindex:"-1",text:ok?(promo?"Correct. You are promoted to "+promo+". Fire on any square.":"Correct. Fire on any square."):"Not quite. The enemy gets a shot."});
+  const last=stock&&S.asked>=S.total;
+  const headText=stock?(ok?"Correct. One missile added."+(gotBlast?" "+STREAK+" in a row earns a blast missile.":"")+(promo?" You are promoted to "+promo+".":""):"Not quite. The enemy gets a missile.")
+    :(ok?(promo?"Correct. You are promoted to "+promo+". Fire on any square.":"Correct. Fire on any square."):"Not quite. The enemy gets a shot.");
+  const head=el("p",{class:"big",id:"fbHead",tabindex:"-1",text:headText});
   const list=el("ul",{class:"opts"});
   order.forEach((ai,p)=>{
     const right=ai===0, picked=p===pos;
     const tag=right?(picked?"Correct answer, your choice":"Correct answer"):(picked?"Your choice":"Not correct");
     list.appendChild(el("li",{class:"res"+(right?" right":"")+(picked?" picked":"")},[el("b",{text:q.a[ai][0]}),el("span",{class:"tag",text:tag})].concat(q.a[ai][1]?[el("p",{text:q.a[ai][1]})]:[])));
   });
-  const go=el("button",{class:"btn dark",type:"button",text:ok?"Go to the grid":"Continue"});
-  go.addEventListener("click",()=>{ if(!ok) return enemyTurn(); showBoard("enemy"); try{ if(S.phase==="fire") eCell(S.focus).focus({preventScroll:true}); }catch(e){} });
-  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Why each answer is right or wrong"}),head,go,el("p",{text:q.q}),list]);
+  const go=el("button",{class:"btn dark",type:"button",text:stock?(last?"Start the battle":"Next question"):ok?"Go to the grid":"Continue"});
+  go.addEventListener("click",()=>{ if(stock){ if(S.phase!=="feedback") return; return last?beginBattle():nextQuestion(); }
+    if(!ok) return enemyTurn(); showBoard("enemy"); try{ if(S.phase==="fire") eCell(S.focus).focus({preventScroll:true}); }catch(e){} });
+  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Why each answer is right or wrong"}),head].concat(stock?[stockLine()]:[],[go,el("p",{text:q.q}),list]));
   $("panel").textContent=""; $("panel").appendChild(card);
   head.focus({preventScroll:true}); reveal(card);
+  if(stock){ say(headText+" You have "+ammoWords()+". The enemy has "+S.eAmmo+"."+(last?" That was the last question. Start the battle.":"")); return; }
   if(ok){ S.phase="fire"; setTargeting(true,"Your shot: pick any square"); if(S.enemy.shots[S.focus]){ const free=S.enemy.shots.findIndex(v=>!v); if(free>-1) moveFocus(free,false); } }
   say(ok?(promo?"Correct. You are promoted to "+promo+". ":"Correct. ")+"Pick any square on the enemy grid to fire.":"Not quite.");
 }
@@ -2009,15 +2034,79 @@ function showBoard(side){
   go(); setTimeout(go,160); setTimeout(go,480); tellHost(node);
   node.classList.add("lookhere"); clearTimeout(showBoard.t); showBoard.t=setTimeout(()=>{ boardEl("enemy").classList.remove("lookhere"); boardEl("me").classList.remove("lookhere"); },1200);
 }
-function status(title,text){
-  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Status"}),el("p",{class:"big",text:title}),el("p",{text:text||""})]);
+function status(title,text,extra){
+  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Status"}),el("p",{class:"big",text:title})].concat(S&&S.mode==="stock"&&S.asked>=S.total?[stockLine()]:[],[el("p",{text:text||""})],extra||[]));
   $("panel").textContent=""; $("panel").appendChild(card);
 }
 
 /* ---------- player fires ---------- */
+/* ---------- stockpile mode ---------- */
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+function ammoWords(){ return plural(S.ammo,"missile")+(S.blast?" and "+plural(S.blast,"blast missile"):""); }
+function stockLine(){
+  return el("ul",{class:"stockline","aria-label":"Missile count"},[el("li",{text:"Your missiles: "+S.ammo}),el("li",{text:"Blast missiles: "+S.blast}),el("li",{text:"Enemy missiles: "+S.eAmmo})]);
+}
+/* Standard or blast missile. Shown only when the player holds a blast missile. */
+function armChooser(){
+  if(!S.blast) { S.useBlast=false; return []; }
+  if(!S.ammo) S.useBlast=true;
+  const wrap=el("div",{class:"arms",role:"group","aria-label":"Choose a missile"});
+  const mk=(blast,label)=>{ const b=el("button",{class:"armbtn",type:"button","aria-pressed":String(S.useBlast===blast),text:label});
+    b.addEventListener("click",()=>{ S.useBlast=blast; [...wrap.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b))); say(blast?"Blast missile chosen. It hits the square you pick and the four squares next to it.":"Standard missile chosen."); }); return b; };
+  if(S.ammo) wrap.appendChild(mk(false,"Standard missile ("+S.ammo+")"));
+  wrap.appendChild(mk(true,"Blast missile ("+S.blast+")"));
+  return [el("p",{text:"A blast missile hits the square you pick and the four squares next to it."}),wrap];
+}
+function beginBattle(){
+  S.turn="me"; sfx.ping();
+  say("The battle begins. You have "+ammoWords()+". The enemy has "+plural(S.eAmmo,"missile")+".");
+  battleNext("The battle begins.");
+}
+/* Decides who fires next. The battle ends when a fleet is sunk or both sides are out of missiles. */
+function battleNext(msg){
+  if(afloat(S.enemy)===0) return finish(true);
+  if(afloat(S.me)===0) return finish(false);
+  const mine=S.ammo+S.blast>0, theirs=S.eAmmo>0;
+  if(!mine&&!theirs) return finishStock();
+  if(S.turn==="me"&&!mine) S.turn="enemy"; else if(S.turn==="enemy"&&!theirs) S.turn="me";
+  if(S.turn==="me") enterFire(msg||"Your turn."); else enemyTurn();
+}
+function finishStock(){
+  const sunk=4-afloat(S.enemy), lost=4-afloat(S.me), myHits=S.enemy.shots.filter(v=>v===2).length, theirHits=S.me.shots.filter(v=>v===2).length;
+  finish(sunk>lost?true:sunk<lost?false:myHits>theirHits?true:myHits<theirHits?false:null,true);
+}
+/* Marks one enemy square as hit or missed and plays the effect. */
+function strike(k){
+  const cell=eCell(k), si=S.enemy.map[k]; cell.classList.add("shot");
+  if(si===-1){ S.enemy.shots[k]=1; cell.classList.add("miss"); cell.setAttribute("aria-label",name(k)+", miss"); missFx("enemy",k); return {hit:false}; }
+  S.enemy.shots[k]=2; const sh=S.enemy.ships[si]; sh.hits++;
+  cell.classList.add("hit"); cell.querySelector(".mark").textContent="\u2715"; cell.setAttribute("aria-label",name(k)+", hit"); hitFx("enemy",k);
+  if(sh.hits===sh.len){ sh.sunk=true; sh.cells.forEach((ci,j)=>{const c=eCell(ci); c.classList.add("ship","sunk"); c.dataset.o=sh.horiz?"h":"v"; c.dataset.end=j===0?"start":j===sh.len-1?"end":"mid"; c.setAttribute("aria-label",name(ci)+", hit, enemy "+sh.name+" sunk");}); return {hit:true,sunk:sh}; }
+  return {hit:true};
+}
+async function fireStock(i){
+  S.phase="anim"; setTargeting(false,"Firing");
+  const blast=S.blast>0&&(S.useBlast||!S.ammo);
+  await shot("enemy",i);
+  const r=Math.floor(i/N), c=i%N;
+  const cells=blast?[[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<N&&x>=0&&x<N).map(([y,x])=>y*N+x).filter(k=>!S.enemy.shots[k]):[i];
+  let hits=0; const sunk=[];
+  for(const k of cells){ const res=strike(k); if(res.hit) hits++; if(res.sunk) sunk.push(res.sunk); if(blast) await sleep(160); }
+  if(blast) S.blast--; else if(!hits) S.ammo--;
+  let msg=blast?"Blast at "+name(i)+": "+plural(hits,"hit")+" and "+plural(cells.length-hits,"miss").replace("misss","misses")+".":(hits?"Hit at "+name(i)+".":"Miss at "+name(i)+".");
+  for(const sh of sunk){ msg+=" You sank the enemy "+sh.name+"."; toast(boardEl("enemy"),"Enemy "+sh.name+" sunk"); if(use3d) G3.sink("enemy",sh); await sleep(250); sfx.sunk(); }
+  hud(); say(msg+" You have "+ammoWords()+" left.");
+  if(!hits) status(msg,"A miss uses up the missile.");
+  await sleep(hits?900:1100); if(S.phase!=="anim") return;
+  S.turn=hits?"me":"enemy";
+  battleNext(msg+(hits?" A hit does not use up a missile, so fire again.":""));
+}
 function enterFire(msg){
   S.phase="fire"; setTargeting(true,"Your shot: pick any square");
-  status("Your shot",msg+" Pick any square. Enemy ships are hidden.");
+  if(S.mode==="stock"){ status("Your shot",msg+" Pick any square. Enemy ships are hidden.",armChooser());
+    /* On a phone the grid sits below this box, so the view stops at the missile buttons and the grid follows right under them. */
+    setTimeout(()=>{ const a=document.querySelector("#panel .arms"); if(a&&S.phase==="fire"&&matchMedia("(max-width:860px)").matches){ try{ a.scrollIntoView({block:"start",behavior:"auto"}); }catch(e){} tellHost(a); } },520); }
+  else status("Your shot",msg+" Pick any square. Enemy ships are hidden.");
   if(S.enemy.shots[S.focus]) { const free=S.enemy.shots.findIndex(v=>!v); if(free>-1) moveFocus(free,false); }
   const c=eCell(S.focus); c.focus({preventScroll:true}); showBoard("enemy"); sfx.ping();
 }
@@ -2027,6 +2116,7 @@ function moveFocus(i,focus){
 async function fireAt(i){
   if(S.phase==="fire"&&S.enemy.shots[i]){ const m="You already fired on "+name(i)+". Pick another square."; $("stageHint").textContent=m; $("enemyHint").textContent=m; say(m); return; }
   if(S.phase!=="fire") return;
+  if(S.mode==="stock") return fireStock(i);
   S.phase="anim"; setTargeting(false,"Firing");
   const cell=eCell(i);
   await shot("enemy",i);
@@ -2061,7 +2151,8 @@ function aiPick(){
 }
 async function enemyTurn(){
   S.phase="enemy"; setTargeting(false,"Enemy is firing");
-  status("Enemy is firing","A wrong answer gives the enemy a shot at your fleet."); showBoard("me");
+  const stock=S.mode==="stock";
+  status("Enemy is firing",stock?"The enemy earned a missile for each wrong answer.":"A wrong answer gives the enemy a shot at your fleet."); showBoard("me");
   await sleep(700);
   for(;;){
     if(S.phase!=="enemy") return;
@@ -2071,8 +2162,9 @@ async function enemyTurn(){
     const si=S.me.map[i];
     if(si===-1){
       S.me.shots[i]=1; cell.classList.add("miss"); missFx("me",i);
-      status("The enemy missed at "+name(i),"Your fleet is safe for now."); say("The enemy missed at "+name(i)+"."); describeFleet();
-      await sleep(1200); if(S.phase==="enemy") nextQuestion(); return;
+      if(stock) S.eAmmo--;
+      status("The enemy missed at "+name(i),stock?"That miss used up an enemy missile.":"Your fleet is safe for now."); say("The enemy missed at "+name(i)+"."); describeFleet();
+      await sleep(1200); if(S.phase==="enemy"){ if(stock){ S.turn="me"; battleNext("The enemy missed at "+name(i)+"."); } else nextQuestion(); } return;
     }
     S.me.shots[i]=2; const sh=S.me.ships[si]; sh.hits++;
     cell.classList.add("hit"); cell.querySelector(".mark").textContent="✕"; hitFx("me",i);
@@ -2107,20 +2199,23 @@ function show(id){
 }
 function start(){
   audio(); stopMusic(); ocean(true); $("resumeBtn").hidden=true;
-  S={phase:"question",enemy:makeFleet(),me:makeFleet(),deck:[],retry:[],last:-1,asked:0,correct:0,missed:new Set(),ai:[],focus:24};
+  S={phase:"question",enemy:makeFleet(),me:makeFleet(),deck:[],retry:[],last:-1,asked:0,correct:0,missed:new Set(),ai:[],focus:24,
+     mode:MODE,total:STOCK_Q,ammo:0,blast:0,eAmmo:0,streak:0,useBlast:false,turn:"me"};
   show("play"); buildBoards(); hud(); nextQuestion();
 }
-function finish(won){
+/* won is true or false. In stockpile mode, "out" is true when both sides ran out of missiles, and won is null for a draw. */
+function finish(won,out){
   S.phase="end"; setTargeting(false,"");
-  $("endEyebrow").textContent=won?"Mission complete":"Mission over";
-  $("endH").textContent=won?"You sank the enemy fleet.":"Your fleet went down.";
-  $("endLead").textContent=won?"Every shot you fired was earned with a correct answer.":"Review the questions below, then play again to earn more shots.";
+  $("endEyebrow").textContent=out?"Out of missiles":won?"Mission complete":"Mission over";
+  $("endH").textContent=out?(won===true?"You won the battle.":won===false?"The enemy won the battle.":"The battle is a draw."):won?"You sank the enemy fleet.":"Your fleet went down.";
+  $("endLead").textContent=out?"You sank "+(4-afloat(S.enemy))+" of 4 enemy ships and lost "+(4-afloat(S.me))+" of 4 of your own. Whoever sinks more ships wins.":
+    won?"Every shot you fired was earned with a correct answer.":"Review the questions below, then play again to earn more shots.";
   $("endCorrect").textContent=S.correct; $("endAsked").textContent=S.asked; $("endSunk").textContent=4-afloat(S.enemy);
   const ul=$("review"); ul.textContent="";
   S.missed.forEach(qi=>{ const q=QS()[qi]; ul.appendChild(el("li",null,[el("b",{text:q.q}),el("p",{text:"Answer: "+q.a[0][0]+". "+q.a[0][1]})])); });
   $("reviewH").hidden=ul.hidden=S.missed.size===0;
   show("end"); $("endH").focus({preventScroll:true}); reveal($("endEyebrow"));
-  if(won){ sfx.win(); fireworks(); } else sfx.lose();
+  if(won){ sfx.win(); fireworks(); } else if(won===false) sfx.lose(); else sfx.right();
   say($("endH").textContent);
 }
 function menu(){ show("start"); }
@@ -2130,7 +2225,7 @@ showRank();
 function resume(){
   if(!S||!S.paused) return; const p=S.paused; S.paused=null; $("resumeBtn").hidden=true;
   audio(); stopMusic(); ocean(true); show("play");
-  if(p==="next") nextQuestion(); else S.phase=p;
+  if(p==="next"){ if(S.mode==="stock"&&S.asked>=S.total) battleNext("The battle goes on."); else nextQuestion(); } else S.phase=p;
 }
 $("resumeBtn").addEventListener("click",resume);
 $("pop").addEventListener("close",()=>{ G3.run(false); ocean(false); introMusic();
@@ -2247,6 +2342,7 @@ $("startForm").addEventListener("submit",e=>{ e.preventDefault(); const sb=picke
   if(!lv){ $("levelSel").focus(); return; }
   POOL=tp.flatMap(k=>TOPICS.find(x=>x.key===k).sets[lv]);
   if(!POOL.length) return;
+  MODE=$("modeSel").value==="stock"?"stock":"classic";
   start(); });
 $("againBtn").addEventListener("click",start);
 $("menuBtn").addEventListener("click",menu);
