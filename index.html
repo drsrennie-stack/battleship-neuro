@@ -481,7 +481,6 @@ h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4p
               <option value="" selected disabled hidden>Choose a level</option>
               <option value="easy">Easy: recall</option>
               <option value="advanced">Advanced: college level</option>
-              <option value="expert">Expert: graduate and medical level</option>
             </select>
           </div>
           <div class="pick">
@@ -505,7 +504,7 @@ h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4p
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-13</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-14</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
 
@@ -650,6 +649,7 @@ h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4p
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="cinematic.js"></script>
+<script src="vital-strike-added-cards.js"></script>
 <script>
 /* =====================================================================
    QUESTION BANK
@@ -1704,14 +1704,17 @@ const TOPICS=[
   {key:"anatomy",name:"Neuroanatomy starter set",group:"Starter sets",subject:"anatomy",sets:BANK.anatomy},
   {key:"physiology",name:"Neurophysiology starter set",group:"Starter sets",subject:"physiology",sets:BANK.physiology}
 ];
-EXPERT_SETS.forEach(x=>{ const g=GROUPS.find(y=>y.name===x.group); if(g) g.ids.push(x.key); TOPICS.push({key:x.key,name:x.name,group:x.group,subject:x.subject,sets:{easy:[],advanced:[],expert:x.cards}}); });
+/* The Expert level is switched off for now. Set EXPERT_ON to true and put the Expert option back in the Level menu to bring it back. */
+const EXPERT_ON=false;
+if(EXPERT_ON) EXPERT_SETS.forEach(x=>{ const g=GROUPS.find(y=>y.name===x.group); if(g) g.ids.push(x.key); TOPICS.push({key:x.key,name:x.name,group:x.group,subject:x.subject,sets:{easy:[],advanced:[],expert:x.cards}}); });
 function convCard(c){ const ci=c.correctIndex; if(!c.q||!Array.isArray(c.options)||c.options.length!==4||!(ci>=0&&ci<4)) return null;
   const note=i=>(c.notes&&c.notes[i])||""; const a=[[c.options[ci],c.why||c.explanation||note(ci)]]; c.options.forEach((o,i)=>{ if(i!==ci) a.push([o,note(i)]); }); return {q:c.q,a}; }
 function addBank(subject){
   const bank=window[SUBJECTS[subject].global]; if(!bank||!bank.modules) return false;
   bank.modules.forEach(m=>(m.topics||[]).forEach(tp=>{ if(TOPICS.some(x=>x.key===tp.id)) return;
     let g=GROUPS.find(x=>x.ids.indexOf(tp.id)>-1); if(!g){ g=GROUPS.find(x=>x.name==="More topics"); g.ids.push(tp.id); }   /* a topic not listed above still shows up */
-    const cards=tp.cards||[];
+    /* cards written for the game to fill thin topics, kept in vital-strike-added-cards.js */
+    const cards=(tp.cards||[]).concat(((window.VS_ADDED_CARDS||{})[subject]||{})[tp.id]||[]);
     TOPICS.push({key:tp.id,name:tp.title,group:g.name,subject,sets:{easy:cards.filter(c=>c.dok===1).map(convCard).filter(Boolean),advanced:cards.filter(c=>c.dok!==1).map(convCard).filter(Boolean),expert:[]}}); }));
   return true;
 }

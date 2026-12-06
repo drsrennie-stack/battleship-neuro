@@ -226,3 +226,11 @@ Not tested
 ## December 6, 2026: opening plays on every load (Build 1206-13)
 
 - The opening story now plays each time the page loads, reloads included. Before, it played once per browser tab. Skip intro is always available, reduced motion still turns the opening off, and an invite link still goes straight to the Join box. Tested: first load, two reloads, and an invite link.
+
+## December 6, 2026: Expert level off, added cards (Build 1206-14)
+
+- The Expert level is removed from the Level menu for now, and the one Expert set is no longer listed. The cards are still in the file and can be switched back on.
+- New file vital-strike-added-cards.js holds cards written for the game to bring thin topics up to 30 Easy and 30 Advanced. The game adds them to the topic with the same id. The course card banks are not changed.
+- First batch: 51 cards for Abdominal wall muscles (26 Easy, 25 Advanced). Each has one correct answer, an explanation of it, and a note for each wrong choice. Correct answers are spread across A to D (13, 13, 13, 12).
+- These cards were written by Claude and have not been reviewed by Dr. Rennie yet. Each is marked in the file, and a CSV for review was handed over with them.
+- Tested: the topic shows 30 questions at each level, the Level menu lists Easy and Advanced only, and a game on the new cards shows an explanation under all four choices.
