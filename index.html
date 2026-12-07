@@ -269,6 +269,52 @@ button.cell:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-in
 .card p{margin:0 0 14px}
 #qText:focus,#fbHead:focus,#endH:focus{outline:none}
 .opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#cg{width:min(560px,calc(100vw - 24px));padding:24px 24px 22px}
+#cg h2{font-size:1.5rem;font-weight:800;margin:0 0 10px}
+#cg p{margin:0 0 12px}
+#cg .mpnote{color:var(--soft)}
+#cg .cgset{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+#cg select,#cg input{box-sizing:border-box;width:100%;height:50px;padding:0 12px;font:700 1rem var(--body);color:var(--white);background:#232327;border:1px solid #8A8F98;border-radius:8px}
+#cg #cgCode{letter-spacing:.3em;text-transform:uppercase;flex:1 1 120px;width:auto}
+#cg select:focus-visible,#cg input:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+#cg .cgcheck{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px}
+#cg .cgcheck input{width:22px;height:22px;flex:none;margin-top:2px}
+#cg .mprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 6px}
+#cg .mprow.end{justify-content:flex-end;margin-top:14px}
+#cg .btn{border-radius:8px}
+#cg .btn.dark{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1px #8A8F98;padding:15px 22px}
+#cg .mpor{margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-weight:700}
+#cg .mpmsg{min-height:1.5em;margin:12px 0 0;color:var(--gold);font-weight:700}
+#cg .cgroom{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin:0 0 12px}
+#cg .cgroom img{width:190px;height:190px;background:#fff;border-radius:8px;padding:8px}
+#cg .mpcode{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,12vw,4rem);letter-spacing:.3em;color:var(--gold);margin:0 0 6px}
+#cg .cglink{word-break:break-all;color:var(--soft);font-size:.9rem}
+#cg .cgin{font-weight:700;font-size:1.1rem}
+@media (max-width:480px){ #cg .cgset{grid-template-columns:1fr} }
+.opt.still{cursor:default}
+.opt.still:hover{transform:none;box-shadow:none;border-color:#75818E}
+.cgbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 4px;font-weight:700}
+.cgbar .btn{margin:0;border-radius:8px}
+html.padmode .wrap,html.padmode .intro,html.padmode dialog{display:none!important}
+#pad{max-width:560px;margin:0 auto;padding:22px 16px 40px;color:var(--white);font-family:var(--body)}
+#pad h1{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:0 0 14px}
+#pad h2{font-family:var(--display);font-weight:800;font-size:1.2rem;line-height:1.35;margin:0 0 14px}
+#pad p{margin:0 0 12px;line-height:1.5}
+#pad .padbig{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--gold)}
+#pad .padsoft{color:var(--soft)}
+#pad .padopts{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+#pad .padopt{width:100%;min-height:56px;text-align:left;font:500 1.05rem/1.35 var(--body);color:var(--ink);background:var(--white);border:2px solid #75818E;border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+#pad .padopt b{flex:none}
+#pad .padopt[aria-pressed=true]{background:var(--gold);border-color:var(--white)}
+#pad .padopt:disabled{cursor:default;opacity:1}
+#pad .padopt:focus-visible,#pad .padcell:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+#pad .padbox{background:#232327;border-radius:10px;padding:14px;margin:0 0 12px}
+#pad .padbox p:last-child{margin:0}
+#pad .padgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 14px}
+#pad .padcell{aspect-ratio:1;min-width:0;padding:0;font:700 .8rem var(--body);color:var(--white);background:#0B1118;border:1px solid rgba(255,255,255,.45);border-radius:6px;cursor:pointer}
+#pad .padcell.hit{background:#8A3324;border-color:#fff}
+#pad .padcell.miss{background:#2B3440;color:var(--soft)}
+#pad .padcell:disabled{cursor:default}
 .opt{width:100%;text-align:left;font:inherit;font-weight:500;color:var(--ink);background:var(--white);border:1px solid #75818E;border-radius:12px;padding:9px 14px;font-size:.95rem;line-height:1.35;cursor:pointer;display:flex;gap:10px;align-items:flex-start;transition:transform 200ms ease,box-shadow 200ms ease}
 .opt:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.14);border-color:var(--navy)}
 .opt .key{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid var(--navy);display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--navy)}
@@ -497,6 +543,7 @@ h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4p
           <button class="btn ghost" type="button" id="resumeBtn" hidden>Resume game</button>
           <button class="btn" type="submit">Start game</button>
           <button class="btn ghost" type="button" id="mpBtn">Play a classmate</button>
+          <button class="btn ghost" type="button" id="cgBtn">Class game</button>
         </div>
         <p class="rankline" id="rankLine" aria-live="polite"></p>
       </form>
@@ -504,9 +551,45 @@ h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4p
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1206-14</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1207-1</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
+
+<dialog id="cg" aria-labelledby="cgT">
+  <h2 id="cgT">Class game</h2>
+  <div id="cgSetup">
+    <p class="mpnote">Show this screen on the projector. Students answer each question on their phones. When enough of the class answers correctly, the class fires. If not, the enemy fires.</p>
+    <div class="cgset">
+      <div><label class="flabel" for="cgThr">Correct answers needed to fire</label>
+        <select id="cgThr"><option value="50">At least 50 percent</option><option value="60">At least 60 percent</option><option value="70">At least 70 percent</option><option value="80" selected>At least 80 percent</option><option value="90">At least 90 percent</option></select></div>
+      <div><label class="flabel" for="cgSecs">Time for each question</label>
+        <select id="cgSecs"><option value="20">20 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="0">No timer</option></select></div>
+    </div>
+    <label class="cgcheck" for="cgPick"><input type="checkbox" id="cgPick" checked><span>Let one student who answered correctly pick the square. You can always fire from this screen.</span></label>
+    <div class="mprow"><button class="btn" type="button" id="cgOpen">Open the room</button></div>
+    <p class="mpor">Students: join a class game</p>
+    <label class="flabel" for="cgCode">Room code</label>
+    <div class="mprow"><input id="cgCode" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn dark" type="button" id="cgJoin">Join</button></div>
+  </div>
+  <div id="cgRoom" hidden>
+    <div class="cgroom">
+      <img id="cgQR" alt="QR code that opens the answer page for this room" hidden>
+      <div><p class="eyebrow">Room code</p><p class="mpcode" id="cgCodeBig"></p><p class="cglink" id="cgLink"></p></div>
+    </div>
+    <p>Scan the code with a phone camera. Or open this game on a phone, press Class game and type the room code.</p>
+    <p class="cgin" id="cgIn" aria-live="polite">No students have joined yet.</p>
+    <div class="mprow"><button class="btn" type="button" id="cgStart">Start the game</button></div>
+  </div>
+  <p class="mpmsg" id="cgMsg" role="status"></p>
+  <div class="mprow end"><button class="btn dark" type="button" id="cgClose">Close</button></div>
+</dialog>
+
+<main id="pad" hidden aria-labelledby="padH">
+  <p class="eyebrow">Vital Strike class game</p>
+  <h1 id="padH" tabindex="-1">Room</h1>
+  <div id="padBody"></div>
+  <p class="padsoft" id="padNet" role="status"></p>
+</main>
 
 <dialog id="mp" aria-labelledby="mpT">
   <h2 id="mpT">Play a classmate</h2>
@@ -2201,11 +2284,13 @@ function nextQuestion(){
   const h=el("h3",{id:"qText",tabindex:"-1",text:q.q});
   const list=el("ul",{class:"opts","aria-labelledby":"qText"});
   order.forEach((ai,pos)=>{
+    if(S.cls){ list.appendChild(el("li",null,[el("div",{class:"opt still"},[el("span",{class:"key",text:"ABCD"[pos]}),el("span",{text:q.a[ai][0]})])])); return; }
     const b=el("button",{class:"opt",type:"button"},[el("span",{class:"key","aria-hidden":"true",text:"ABCD"[pos]}),el("span",{text:q.a[ai][0]})]);
     b.addEventListener("click",()=>answer(qi,order,pos));
     list.appendChild(el("li",null,[b]));
   });
   const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Question "+(S.asked+1)+(stock?" of "+S.total:"")})].concat(stock?[stockLine()]:[],[h,list]));
+  if(S.cls) cgAsk(qi,order,card);
   $("panel").textContent=""; $("panel").appendChild(card);
   h.focus({preventScroll:true}); reveal(card);
 }
@@ -2226,19 +2311,20 @@ function answer(qi,order,pos){
   const list=el("ul",{class:"opts"});
   order.forEach((ai,p)=>{
     const right=ai===0, picked=p===pos;
-    const tag=right?(picked?"Correct answer, your choice":"Correct answer"):(picked?"Your choice":"Not correct");
-    list.appendChild(el("li",{class:"res"+(right?" right":"")+(picked?" picked":"")},[el("b",{text:q.a[ai][0]}),el("span",{class:"tag",text:tag})].concat(q.a[ai][1]?[el("p",{text:q.a[ai][1]})]:[])));
+    const tag=S.cls?(right?"Correct answer":"Not correct")+", chosen by "+CG.res.counts[p]:right?(picked?"Correct answer, your choice":"Correct answer"):(picked?"Your choice":"Not correct");
+    list.appendChild(el("li",{class:"res"+(right?" right":"")+(picked&&!S.cls?" picked":"")},[el("b",{text:q.a[ai][0]}),el("span",{class:"tag",text:tag})].concat(q.a[ai][1]?[el("p",{text:q.a[ai][1]})]:[])));
   });
   if(S.mp&&!ok) head.textContent="Not quite. No shot this time."+lostText;
+  if(S.cls) head.textContent=CG.res.text;
   const go=el("button",{class:"btn dark",type:"button",text:stock?(last?"Start the battle":"Next question"):ok?"Go to the grid":"Continue"});
   go.addEventListener("click",()=>{ if(stock){ if(S.phase!=="feedback") return; return last?beginBattle():nextQuestion(); }
-    if(!ok) return S.mp?nextQuestion():enemyTurn(); showBoard("enemy"); try{ if(S.phase==="fire") eCell(S.focus).focus({preventScroll:true}); }catch(e){} });
+    if(!ok) return S.mp?nextQuestion():enemyTurn(); if(S.cls){ CG.aimOpen=true; cgPush(); if(CG.shooter) setTargeting(true,"A student is picking the square. You can also fire here."); } showBoard("enemy"); try{ if(S.phase==="fire") eCell(S.focus).focus({preventScroll:true}); }catch(e){} });
   const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Why each answer is right or wrong"}),head].concat(stock?[stockLine()]:[],[go,el("p",{text:q.q}),list]));
   $("panel").textContent=""; $("panel").appendChild(card);
   head.focus({preventScroll:true}); reveal(card);
   if(stock){ say(headText+" You have "+ammoWords()+". The enemy has "+S.eAmmo+"."+(last?" That was the last question. Start the battle.":"")); return; }
   if(ok){ S.phase="fire"; setTargeting(true,"Your shot: pick any square"); if(S.enemy.shots[S.focus]){ const free=S.enemy.shots.findIndex(v=>!v); if(free>-1) moveFocus(free,false); } }
-  say(ok?(promo?"Correct. You are promoted to "+promo+". ":"Correct. ")+"Pick any square on the enemy grid to fire.":"Not quite."+lostText);
+  say(S.cls?CG.res.text:ok?(promo?"Correct. You are promoted to "+promo+". ":"Correct. ")+"Pick any square on the enemy grid to fire.":"Not quite."+lostText);
 }
 function reveal(node){ document.querySelector(".field").classList.remove("atgrid"); try{ node.scrollIntoView({block:"nearest",behavior:"auto"}); }catch(e){} tellHost(node); }
 function tellHost(node){ if(window.parent===window) return; setTimeout(()=>{ try{ const r=node.getBoundingClientRect(); window.parent.postMessage({type:"iframe-scroll",id:"vital-strike",top:Math.max(0,Math.round(r.top+window.scrollY)-12)},"*"); }catch(e){} },60); }
@@ -2530,7 +2616,7 @@ function mpRecv(m){
   if(m.t==="result"){ const w=MPX.wait[m.n]; if(w) w(m); return; }
   if(m.t==="bye"){ if(MPX.started&&S&&S.mp&&S.phase!=="end"){ say("The other player left the match."); finish(true); $("endLead").textContent="The other player left the match."; } else if(!MPX.started){ mpEnd(); mpStep("mpLobby"); mpMsg("The other player left. Start or join a new match."); } return; }
 }
-function mpOpen(code){ const d=$("mp"); mpStep("mpLobby"); mpMsg(""); try{ $("mpTag").value=localStorage.getItem("vsTag")||""; }catch(e){} if(code) $("mpCode").value=code;
+function mpOpen(code){ cgEnd(); const d=$("mp"); mpStep("mpLobby"); mpMsg(""); try{ $("mpTag").value=localStorage.getItem("vsTag")||""; }catch(e){} if(code) $("mpCode").value=code;
   if(!d.open){ if(d.showModal) d.showModal(); else d.setAttribute("open",""); } tellHost(d); (code?$("mpJoin"):$("mpTag")).focus(); }
 $("mpBtn").addEventListener("click",()=>mpOpen());
 $("mpHost").addEventListener("click",()=>mpHost());
@@ -2554,8 +2640,150 @@ function start(){
      mode:MODE,total:STOCK_Q,ammo:0,blast:0,eAmmo:0,streak:0,useBlast:false,turn:"me",score:0,missRun:0};
   if(MPX.on&&MPX.layout){ S.mp=true; S.mode="classic"; S.me=MPX.layout; S.me.shots=new Array(N*N).fill(0); S.me.ships.forEach(x=>{ x.hits=0; x.sunk=false; });
     S.enemy={map:new Array(N*N).fill(-1),ships:FLEET.map(f=>({name:f.name,len:f.len,cells:[],horiz:true,hits:0,sunk:false})),shots:new Array(N*N).fill(0)}; }
+  if(CG.on&&!S.mp){ S.cls=true; S.mode="classic"; }
   show("play"); buildBoards(); hud(); nextQuestion();
 }
+/* ---------- class game ----------
+   The instructor's screen runs the game on the projector. Phones are answer pads.
+   The screen sends its whole state about once a second, so a phone that joins late or drops can catch up.
+   Only a random device id, the answer picked and a square are sent. No names or accounts, and nothing is stored. */
+const PAD=(()=>{ const m=/[?&]class=([A-Za-z]{4})\b/.exec(location.search); return m?m[1].toUpperCase():""; })();
+const CG={on:false,go:false,code:"",conn:null,seen:{},ans:{},n:0,open:false,left:0,qi:-1,order:null,thr:80,secs:30,pick:true,shooter:"",aimOpen:false,last:null,res:null,tick:0,clock:0};
+const cgMsg=t=>{ $("cgMsg").textContent=t||""; };
+const cgLink=()=>location.origin+location.pathname+"?class="+CG.code+(MP_LOCAL?"&mptest":"");
+async function cgConnect(code,onMsg,key){
+  const got=m=>{ try{ onMsg(m); }catch(e){} };
+  if(MP_LOCAL){ const bc=new BroadcastChannel("vsc-"+code); bc.onmessage=e=>got(e.data); return {send:o=>bc.postMessage(o),close:()=>{ try{ bc.close(); }catch(e){} }}; }
+  await mpScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
+  const client=MPX.client||(MPX.client=window.supabase.createClient(LB.url.replace(/\/rest\/v1$/,""),LB.key,{auth:{persistSession:false,autoRefreshToken:false}}));
+  const ch=client.channel("vsc-"+code,{config:{broadcast:{self:false}}});
+  ch.on("broadcast",{event:"m"},p=>got(p&&p.payload));
+  await new Promise((res,rej)=>{ const t=window.setTimeout(()=>rej(new Error("timeout")),12000); ch.subscribe(st=>{ if(st==="SUBSCRIBED"){ clearTimeout(t); res(); } else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"){ clearTimeout(t); rej(new Error(st)); } }); });
+  return {send:o=>{ try{ ch.send({type:"broadcast",event:"m",payload:o}); }catch(e){} },close:()=>{ try{ client.removeChannel(ch); }catch(e){} }};
+}
+const cgActive=()=>{ const now=Date.now(); return Object.keys(CG.seen).filter(k=>now-CG.seen[k]<40000); };
+function cgState(){
+  if(!S||!S.cls) return {st:"lobby"};
+  if(S.phase==="end") return {st:"end",won:afloat(S.enemy)===0};
+  if(CG.open){ const q=QS()[CG.qi]; return {st:"q",n:CG.n,q:q.q,ch:CG.order.map(ai=>q.a[ai][0]),left:CG.secs?CG.left:-1,ids:Object.keys(CG.ans)}; }
+  if(!CG.last) return {st:"lobby"};
+  return Object.assign({st:"r",aim:(CG.aimOpen&&S.phase==="fire")?CG.shooter:"",busy:S.phase==="anim",shots:S.enemy.shots.slice()},CG.last);
+}
+function cgPush(){ if(CG.conn) CG.conn.send(cgState()); }
+function cgCount(){
+  const n=cgActive().length, room=$("cgIn"); if(room) room.textContent=n?plural(n,"student")+" joined.":"No students have joined yet.";
+  const g=$("cgGot"); if(g){ const a=Object.keys(CG.ans).length; g.textContent=a+" of "+Math.max(n,a)+" answered"; }
+  const t=$("cgLeft"); if(t) t.textContent=CG.secs?(CG.left+" seconds left"):"";
+}
+function cgRecv(m){
+  if(!m||!CG.on||typeof m.id!=="string"||m.id.length>16) return;
+  CG.seen[m.id]=Date.now();
+  if(m.t==="a"&&CG.open&&m.n===CG.n&&[0,1,2,3].includes(m.c)&&!(m.id in CG.ans)){ CG.ans[m.id]=m.c; const act=cgActive(); if(act.length&&act.every(k=>k in CG.ans)) window.setTimeout(()=>{ if(CG.open&&cgActive().every(k=>k in CG.ans)) cgCloseQ(); },900); }
+  if(m.t==="shot"&&S&&S.cls&&CG.aimOpen&&S.phase==="fire"&&m.id===CG.shooter&&Number.isInteger(m.i)&&m.i>=0&&m.i<N*N&&!S.enemy.shots[m.i]){ moveFocus(m.i,false); fireAt(m.i); cgPush(); }
+  cgCount();
+}
+function cgAsk(qi,order,card){
+  CG.n++; CG.qi=qi; CG.order=order; CG.ans={}; CG.open=true; CG.shooter=""; CG.aimOpen=false; CG.left=CG.secs;
+  const show=el("button",{class:"btn dark",type:"button",text:"Show the answer"}); show.addEventListener("click",cgCloseQ);
+  card.appendChild(el("div",{class:"cgbar"},[el("span",{id:"cgGot","aria-live":"polite"}),el("span",{id:"cgLeft"}),show]));
+  window.clearInterval(CG.clock);
+  if(CG.secs) CG.clock=window.setInterval(()=>{ if(!CG.open) return window.clearInterval(CG.clock); if($("pop")&&!$("pop").open) return; CG.left--; cgCount(); if(CG.left<=0) cgCloseQ(); },1000);
+  window.setTimeout(()=>{ cgCount(); cgPush(); },0);
+}
+function cgCloseQ(){
+  if(!CG.open||!S||S.phase!=="question") return;
+  CG.open=false; window.clearInterval(CG.clock);
+  const q=QS()[CG.qi], ci=CG.order.indexOf(0), counts=[0,0,0,0], ids=Object.keys(CG.ans);
+  ids.forEach(k=>counts[CG.ans[k]]++);
+  const total=Math.max(ids.length,cgActive().length), right=counts[ci], pct=total?Math.round(right/total*100):0, ok=total>0&&right/total*100>=CG.thr;
+  const winners=ids.filter(k=>CG.ans[k]===ci); CG.shooter=(ok&&CG.pick&&winners.length)?winners[Math.floor(Math.random()*winners.length)]:"";
+  let pos=ci; if(!ok){ pos=-1; counts.forEach((c,p)=>{ if(p!==ci&&(pos<0||c>counts[pos])) pos=p; }); }
+  const lead=total?pct+" percent of the class answered correctly ("+right+" of "+total+").":"No one answered.";
+  const text=lead+(ok?" The class earns a shot."+(CG.shooter?" One student who answered correctly picks the square.":" Fire on any square."):" The class needed "+CG.thr+" percent, so the enemy gets a shot.");
+  CG.res={counts,pct,ok,text};
+  CG.last={n:CG.n,q:q.q,ch:CG.order.map(ai=>q.a[ai][0]),notes:CG.order.map(ai=>q.a[ai][1]||""),ci,pct,ok,need:CG.thr};
+  answer(CG.qi,CG.order,pos); cgPush();
+}
+function cgEnd(){ if(!CG.on&&!CG.conn) return; window.clearInterval(CG.tick); window.clearInterval(CG.clock); const c=CG.conn; if(c){ try{ c.send({st:"closed"}); }catch(e){} window.setTimeout(()=>c.close(),400); }
+  Object.assign(CG,{on:false,go:false,code:"",conn:null,seen:{},ans:{},open:false,shooter:"",aimOpen:false,last:null,res:null}); }
+function cgShow(){ const d=$("cg"); $("cgSetup").hidden=CG.on; $("cgRoom").hidden=!CG.on; cgMsg(""); if(!d.open){ if(d.showModal) d.showModal(); else d.setAttribute("open",""); } tellHost(d); (CG.on?$("cgStart"):$("cgThr")).focus(); }
+async function cgOpenRoom(){
+  const sb=pickedSubjects(), tp=pickedTopics(), lv=$("levelSel").value;
+  if(!sb.length||!tp.length||!lv){ cgMsg("First close this box and choose a subject, topic and level."); return; }
+  if(!tp.flatMap(k=>TOPICS.find(x=>x.key===k).sets[lv]).length){ cgMsg("That choice has no questions. Pick another topic or level."); return; }
+  mpEnd(); cgEnd(); const L="ABCDEFGHJKLMNPQRSTUVWXYZ"; let code=""; for(let i=0;i<4;i++) code+=L[Math.floor(Math.random()*L.length)];
+  CG.thr=+$("cgThr").value; CG.secs=+$("cgSecs").value; CG.pick=$("cgPick").checked; CG.code=code; CG.on=true; $("cgOpen").disabled=true; cgMsg("Opening the room.");
+  try{ CG.conn=await cgConnect(code,cgRecv); }catch(e){ $("cgOpen").disabled=false; cgEnd(); cgMsg("The class server could not be reached. Check the connection and try again."); return; }
+  $("cgOpen").disabled=false; $("cgCodeBig").textContent=code; $("cgLink").textContent=cgLink();
+  CG.tick=window.setInterval(()=>{ cgPush(); cgCount(); },1200);
+  const img=$("cgQR"); img.hidden=true;
+  mpScriptAny("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js",()=>typeof window.qrcode==="function").then(()=>{ try{ const qr=window.qrcode(0,"M"); qr.addData(cgLink()); qr.make(); img.src=qr.createDataURL(6,0); img.hidden=false; }catch(e){} }).catch(()=>{});
+  cgShow(); cgCount(); say("Room "+code.split("").join(" ")+" is open.");
+}
+function mpScriptAny(src,ready){ return new Promise((res,rej)=>{ if(ready()) return res(); const t=document.createElement("script"); t.src=src; t.onload=()=>ready()?res():rej(new Error("load")); t.onerror=()=>rej(new Error("load")); document.head.appendChild(t); }); }
+$("cgBtn").addEventListener("click",cgShow);
+$("cgOpen").addEventListener("click",cgOpenRoom);
+$("cgStart").addEventListener("click",()=>{ if(!CG.on) return; CG.go=true; $("cg").close(); const f=$("startForm"); if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit",{cancelable:true})); });
+$("cgClose").addEventListener("click",()=>{ if(CG.on&&!(S&&S.cls&&S.phase!=="end")) cgEnd(); $("cg").close(); });
+$("cgJoin").addEventListener("click",()=>{ const c=$("cgCode").value.trim().toUpperCase(); if(!/^[A-Z]{4}$/.test(c)){ cgMsg("Type the four letter room code from the screen."); $("cgCode").focus(); return; } location.href=location.origin+location.pathname+"?class="+c+(MP_LOCAL?"&mptest":""); });
+$("cgCode").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("cgJoin").click(); } });
+
+/* ---------- the phone answer pad ---------- */
+if(PAD){
+  document.documentElement.classList.add("padmode"); $("pad").hidden=false; $("padH").textContent="Room "+PAD;
+  let id=""; try{ id=sessionStorage.getItem("vsPad")||""; }catch(e){} if(!id){ id=Math.random().toString(36).slice(2,12); try{ sessionStorage.setItem("vsPad",id); }catch(e){} }
+  const body=$("padBody"), net=$("padNet"); let conn=null, st=null, key="", lastAt=0, picks={}, pend=null;
+  try{ picks=JSON.parse(sessionStorage.getItem("vsPadPicks:"+PAD)||"{}"); }catch(e){ picks={}; }
+  const keep=()=>{ try{ sessionStorage.setItem("vsPadPicks:"+PAD,JSON.stringify(picks)); }catch(e){} };
+  const put=kids=>{ body.textContent=""; kids.forEach(k=>body.appendChild(k)); };
+  const P=(t,c)=>el("p",c?{class:c,text:t}:{text:t});
+  const send=o=>{ if(conn) conn.send(Object.assign({id},o)); };
+  function padDraw(){
+    const s=st;
+    if(!s||s.st==="lobby") return put([P("You are in.","padbig"),P("Watch the screen. The first question will show up here.")]);
+    if(s.st==="closed") return put([P("This class game has closed.","padbig"),P("Your instructor can open a new room.")]);
+    if(s.st==="end") return put([P(s.won?"The class sank the enemy fleet.":"The enemy fleet won this one.","padbig"),P("Thanks for playing.")]);
+    if(s.st==="q"){
+      const mine=picks[s.n], list=el("ul",{class:"padopts"});
+      s.ch.forEach((t,p)=>{ const b=el("button",{class:"padopt",type:"button","aria-pressed":String(mine===p)},[el("b",{text:"ABCD"[p]}),el("span",{text:t})]);
+        if(mine!==undefined) b.disabled=true;
+        b.addEventListener("click",()=>{ if(picks[s.n]!==undefined) return; picks[s.n]=p; keep(); send({t:"a",n:s.n,c:p}); key=""; padRender(); const h=$("padSent"); if(h) h.focus(); });
+        list.appendChild(el("li",null,[b])); });
+      return put([el("h2",{text:s.q}),list,el("p",{id:"padSent",tabindex:"-1",class:"padsoft",text:mine===undefined?"Tap one answer. You cannot change it.":"Answer "+"ABCD"[mine]+" is locked in. Watch the screen."}),el("p",{id:"padLeft",class:"padsoft"})]);
+    }
+    const mine=picks[s.n], out=[];
+    if(s.aim===id&&!pend){
+      out.push(P("You have the shot.","padbig"),P("Pick a square on the enemy grid."));
+      const g=el("div",{class:"padgrid",role:"group","aria-label":"Enemy grid"});
+      s.shots.forEach((v,i)=>{ const b=el("button",{class:"padcell"+(v===2?" hit":v===1?" miss":""),type:"button",text:v===2?"✕":v===1?"·":name(i),"aria-label":name(i)+(v===2?", hit":v===1?", miss":"")}); if(v) b.disabled=true;
+        b.addEventListener("click",()=>{ pend={i,at:Date.now()}; send({t:"shot",n:s.n,i}); key=""; padRender(); }); g.appendChild(b); });
+      out.push(g);
+    } else if(pend){ out.push(P("Shot sent to "+name(pend.i)+".","padbig"),P("Watch the screen."));
+    } else {
+      out.push(P(mine===undefined?"You did not answer this one.":mine===s.ci?"Correct.":"Not quite.","padbig"));
+      out.push(P(s.pct+" percent of the class answered correctly. "+(s.ok?"The class earned a shot.":"The class needed "+s.need+" percent, so the enemy fires.")));
+      if(s.ok) out.push(P(s.aim?"Another student is picking the square. Watch the screen.":"Watch the screen for the shot.","padsoft"));
+    }
+    out.push(el("div",{class:"padbox"},[P(s.q),el("p",null,[el("b",{text:"Answer: "+"ABCD"[s.ci]+". "+s.ch[s.ci]})])].concat(s.notes[s.ci]?[P(s.notes[s.ci])]:[])));
+    if(mine!==undefined&&mine!==s.ci&&s.notes[mine]) out.push(el("div",{class:"padbox"},[el("p",null,[el("b",{text:"Your answer: "+"ABCD"[mine]+". "+s.ch[mine]})]),P(s.notes[mine])]));
+    put(out);
+  }
+  function padRender(){
+    const s=st; if(!s) return;
+    if(pend&&(s.st!=="r"||(s.shots&&s.shots[pend.i])||s.busy)) { if(s.st!=="r"||(s.shots&&s.shots[pend.i])) pend=null; }
+    else if(pend&&s.aim===id&&Date.now()-pend.at>4000){ pend=null; }   /* the shot did not arrive: let the student pick again */
+    const k=JSON.stringify([s.st,s.n,s.aim===id,s.shots,s.ok,picks[s.n],pend&&pend.i,s.won]);
+    if(k!==key){ key=k; padDraw(); if(s.st!=="q"||picks[s.n]===undefined){ try{ $("padH").focus({preventScroll:true}); }catch(e){} } }
+    if(s.st==="q"){ const l=$("padLeft"); if(l) l.textContent=s.left>=0?s.left+" seconds left":""; if(picks[s.n]!==undefined&&s.ids.indexOf(id)<0) send({t:"a",n:s.n,c:picks[s.n]}); }
+  }
+  const onMsg=m=>{ if(!m||!m.st) return; lastAt=Date.now(); net.textContent=""; st=m; padRender(); };
+  put([P("Joining room "+PAD+".","padbig")]);
+  (async()=>{ for(let tries=0;tries<4&&!conn;tries++){ try{ conn=await cgConnect(PAD,onMsg); }catch(e){ await sleep(1500); } }
+    if(!conn){ put([P("The class server could not be reached.","padbig"),P("Check your connection, then reload this page.")]); return; }
+    send({t:"hi"}); window.setInterval(()=>{ send({t:"hi"}); if(Date.now()-lastAt>9000) net.textContent=lastAt?"Lost touch with the instructor's screen. Trying again.":"Waiting for the instructor's screen. Check the room code if this stays here."; },8000);
+    window.setTimeout(()=>{ if(!lastAt) net.textContent="Waiting for the instructor's screen. Check the room code if this stays here."; },5000); })();
+}
+
 /* ---------- class leaderboard ----------
    Optional. A student posts a score under a made-up tag and a class code the instructor gives out.
    Scores are kept in a Supabase table. Only the tag, class code, mode and score are sent. No names or accounts. */
@@ -2639,7 +2867,7 @@ function finish(won,out){
   if(won){ sfx.win(); fireworks(); } else if(won===false) sfx.lose(); else sfx.right();
   say($("endH").textContent+" Score "+S.score.toLocaleString()+". "+bestText);
 }
-function menu(){ show("start"); }
+function menu(){ cgEnd(); show("start"); }
 showRank();
 /* Closing the game window by accident (Close game, the Escape key, a phone's back gesture) pauses the game.
    It can be picked up again with Resume game. */
@@ -2693,7 +2921,7 @@ if(window.ResizeObserver) new ResizeObserver(()=>{ const pop=$("pop"); document.
   $("replayBtn").addEventListener("click",()=>{ $("help").close(); if($("pop").open) $("pop").close(); open(); });
   /* The story plays once per visit. If the page reloads, it goes straight to the start page. */
   let seen=false;   /* the opening plays on every load, reloads included. Skip intro is always there. */
-  if(seen) introMusic(); else open();
+  if(PAD){ intro.hidden=true; } else if(seen) introMusic(); else open();
 })();
 
 /* ---------- How to play window ---------- */
@@ -2768,6 +2996,7 @@ $("startForm").addEventListener("submit",e=>{ e.preventDefault(); const sb=picke
   POOL=tp.flatMap(k=>TOPICS.find(x=>x.key===k).sets[lv]);
   if(!POOL.length) return;
   MODE=$("modeSel").value==="stock"?"stock":"classic";
+  if(!CG.go) cgEnd(); CG.go=false;
   mpEnd(); start(); });
 $("againBtn").addEventListener("click",start);
 $("menuBtn").addEventListener("click",menu);

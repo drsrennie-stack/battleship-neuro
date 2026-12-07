@@ -241,3 +241,38 @@ Not tested
 - Dr. Rennie confirmed the arcuate line is outside the course objectives, so no card mentions it, and approved the cards that were marked for her review.
 - vital-strike-added-cards.js now holds the revised cards. By the revised DOK levels they are 37 Easy and 14 Advanced, so the topic has 41 Easy and 19 Advanced in the game. Advanced is still below target.
 - Every card has feedback for all four choices. Tested: the topic loads 41 and 19, and a game starts on the Advanced set.
+
+## Build 1207-1: Class game (projector plus phone answer pads)
+
+Date: December 7, 2026. Files covered: anatomy-armada.html, index.html.
+
+What changed
+- New Class game button on the setup screen. The instructor chooses the percent correct needed to fire (50 to 90, default 80), the time for each question, and whether one student who answered correctly picks the square.
+- The projector screen shows a room code and a QR code. Phones open an answer page (address ends in ?class=CODE) or join by typing the code.
+- Phones show the question and four answers, then the correct answer with its explanation. One student may get a grid to pick the square.
+- Privacy: phones send a random device id, the answer picked and a square. No names, no accounts, nothing stored on a server. The id and the phone's own answers stay in that browser tab's session storage only.
+
+WCAG 2.2 AA
+- Class game window: labelled selects, checkbox and code field (label for and id), status messages in a role=status region, focus moved into the window when it opens.
+- Projector question card in a class game: answers are plain text, not buttons, so nothing unusable is in the tab order. The answered count is in an aria-live region. Show the answer is a button.
+- Phone answer page: one main landmark, h1 with the room, the question as h2, answers are buttons with aria-pressed, minimum height 56px. Grid squares are buttons named by square (A1 to G7) with hit or miss in the name, each about 48px on a 390px phone. Focus moves to the heading when the screen changes.
+- Results never rely on color alone: text says Correct, Not quite, hit or miss.
+- Contrast: white on #141416 is 18.3:1, gold #E0B861 on #141416 is 9.9:1, soft text #D5DAE6 on #141416 is 13.1:1, dark text #141416 on white answers 18.3:1 and on the gold chosen answer 9.9:1, white on the maroon hit square #8A3324 is 8.6:1.
+- No new motion was added. The timer is text.
+
+Tested (automated, one projector page and five phone pages at 390 by 844, messages over the local test switch)
+- Room opens, QR code drawn, five phones join and are counted.
+- 80 percent correct earns the shot, 60 percent gives the enemy the shot, an unanswered phone counts against the class.
+- Question closes when everyone has answered, when the timer ends, and when Show the answer is pressed.
+- A random correct student gets the grid only after Go to the grid, fires, and keeps the shot after a hit. The instructor can fire from the projector.
+- Late joiner and a reloaded phone catch up. End of game and closing the room reach the phones. A solo game still works afterward.
+- No console errors.
+
+Not tested
+- The live connection through the server with real phones on classroom wifi (the two-player mode uses the same service and works live).
+- The QR code library loading from the public CDN on the live site (the test supplied the same library locally). If it fails to load, the room code and link still show.
+- A screen reader on a real phone. Keyboard and names were checked in code only.
+
+Known limits
+- Fire as you go rules only. Stockpile mode is not offered in a class game.
+- The instructor's device keeps the room. If that page reloads, open a new room.
