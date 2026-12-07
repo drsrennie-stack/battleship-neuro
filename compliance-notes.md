@@ -234,3 +234,10 @@ Not tested
 - First batch: 51 cards for Abdominal wall muscles (26 Easy, 25 Advanced). Each has one correct answer, an explanation of it, and a note for each wrong choice. Correct answers are spread across A to D (13, 13, 13, 12).
 - These cards were written by Claude and have not been reviewed by Dr. Rennie yet. Each is marked in the file, and a CSV for review was handed over with them.
 - Tested: the topic shows 30 questions at each level, the Level menu lists Easy and Advanced only, and a game on the new cards shows an explanation under all four choices.
+
+## December 6, 2026: abdominal wall cards revised and approved
+
+- The 51 added cards for Abdominal wall muscles were reviewed against the Vital Strike Question Bank Quality Standard: 13 kept, 38 revised, no wrong keyed answers, 7 misleading statements corrected, 18 DOK levels changed.
+- Dr. Rennie confirmed the arcuate line is outside the course objectives, so no card mentions it, and approved the cards that were marked for her review.
+- vital-strike-added-cards.js now holds the revised cards. By the revised DOK levels they are 37 Easy and 14 Advanced, so the topic has 41 Easy and 19 Advanced in the game. Advanced is still below target.
+- Every card has feedback for all four choices. Tested: the topic loads 41 and 19, and a game starts on the Advanced set.
